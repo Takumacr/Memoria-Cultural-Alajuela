@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Memoria Cultural DREA · Centro de Recursos Educativos con Manguito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata - Canopy) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series & accents */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic & focus */
+      --positive: #2d6a4f;
+      --warning: #9c621b;
+      --focus: #366948;
+
+      /* Manguito & illustration tokens (no raw hex in body) */
+      --mango-gold: #e69d24;
+      --mango-blush: #d45d31;
+      --mango-leaf: #2e6b3e;
+      --ball-cream: #f7f2e7;
+      --rail-steel: #4b5550;
+      --river-blue: #4b6b78;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded-sm: 0.25rem;
+      --rounded: 0.625rem;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --border-strong: 1px solid var(--outline);
+      --focus-glow: 0 0 0 3px var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      z-index: 100;
+      font-weight: 700;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      top: var(--space-md);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .lead {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      border-bottom: var(--border-soft);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-lg);
+      background-color: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    /* Cards & Canopy Treatments */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-2px);
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .kicker,
+    .card.is-leaf-highlight .mono-label {
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Badges / Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag.is-green {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag.is-neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .manguito-host-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quote-host {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .metric-tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+    .metric-cap {
+      font-size: 0.88rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Media Embeds (16:9 responsive iframes) */
+    .media-frame-wrap {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .iframe-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 240px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-high);
+    }
+    .iframe-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .media-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Canopy Almanac / Cycle Strip for Train Stops */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-visited {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Interactive Train Story Layout */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .route-map-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 360px;
+    }
+    .route-svg {
+      width: 100%;
+      height: auto;
+      min-height: 290px;
+      display: block;
+    }
+    .station-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .station-node:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+    .story-reader-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .story-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .full-story-drawer {
+      margin-top: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--border-soft);
+    }
+    .full-story-drawer[hidden] { display: none; }
+    .story-prose-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Comprehension Quiz inside Story */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--tertiary-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Slides Showcase */
+    .slides-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Filter Toolbar & Canton Cards */
+    .filter-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-strong);
+      background-color: var(--background);
+      width: 100%;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .canton-card-wrap {
+      container-type: inline-size;
+    }
+    .canton-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+      box-shadow: var(--shadow-soft);
+    }
+    .canton-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .canton-axes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    @container (min-width: 460px) {
+      .canton-axes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .axis-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .axis-box.is-highlighted {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .school-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.94rem;
+    }
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state[hidden] { display: none; }
+
+    /* Regional Synthesis Table & Matrix */
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    table.almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .almanac-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+    .almanac-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    .almanac-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Didactic Sheets (Fichas) */
+    .fichas-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .ficha-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .ficha-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ficha-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* 4 Pedagogical Routes */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .route-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .route-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background-color: var(--background);
+      border: var(--border-soft);
+      font-size: 0.92rem;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+      border-top: var(--border-soft);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+    }
+    .source-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Print styling for classroom handouts */
+    @media print {
+      .site-header, .nav-strip, .filter-panel, .btn, .story-controls { display: none !important; }
+      body { background: var(--background); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .story-grid,
+      .slides-layout,
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .metrics-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .manguito-host-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 12 C45 12 52 24 49 38 C46 50 36 56 26 54 C16 52 13 40 16 28 C19 18 24 12 32 12 Z" fill="var(--mango-gold)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <path d="M32 12 C42 13 48 22 47 33 C41 26 35 19 32 12 Z" fill="var(--mango-blush)" opacity="0.85"/>
+            <path d="M32 12 C34 6 42 5 46 8 C41 12 36 13 32 12 Z" fill="var(--mango-leaf)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="27" cy="30" r="2.4" fill="var(--on-surface)"/>
+            <circle cx="37" cy="30" r="2.4" fill="var(--on-surface)"/>
+            <path d="M27 37 Q32 42 37 37" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Memoria Cultural · DREA Alajuela</div>
+          <div class="brand-subtitle">Centro de Recursos Educativos · Primaria y Secundaria</div>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Navegación principal">
+        <a class="nav-link" href="#bienvenida">Bienvenida</a>
+        <a class="nav-link" href="#tren-memoria">Tren de la Memoria</a>
+        <a class="nav-link" href="#presentacion">Presentación</a>
+        <a class="nav-link" href="#cantones">6 Cantones</a>
+        <a class="nav-link" href="#sintesis">Síntesis</a>
+        <a class="nav-link" href="#fichas-aula">Fichas</a>
+        <a class="nav-link" href="#rutas-abiertas">Rutas de Aula</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="page-grid">
+
+    <!-- SECCIÓN 1: BIENVENIDA DE MANGUITO -->
+    <section id="bienvenida" aria-labelledby="titulo-bienvenida">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Dirección Regional de Educación de Alajuela</span>
+          <h1 id="titulo-bienvenida">Memoria Cultural de los seis cantones con Manguito</h1>
+          <p class="lead" style="margin-top: var(--space-md);">
+            Un repositorio abierto para docentes y estudiantes de primaria y secundaria que reúne la memoria oral, las escuelas centenarias, los rieles del Ferrocarril al Pacífico, las tradiciones religiosas, la gastronomía y las artes de Alajuela Centro, Orotina, Grecia, Atenas, Poás y San Mateo.
+          </p>
+
+          <div class="manguito-host-card" aria-label="Saludo del anfitrión Manguito">
+            <svg width="88" height="100" viewBox="0 0 110 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de Manguito, mango futbolista de Alajuela">
+              <!-- Sombra -->
+              <ellipse cx="55" cy="115" rx="34" ry="6" fill="var(--surface-container-high)"/>
+              <!-- Hojita -->
+              <path d="M54 18 C58 7 74 5 80 11 C71 19 61 20 54 18 Z" fill="var(--mango-leaf)" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <!-- Cuerpo del mango -->
+              <path d="M54 18 C75 18 86 36 81 58 C77 77 61 88 45 84 C29 80 23 61 28 42 C33 26 42 18 54 18 Z" fill="var(--mango-gold)" stroke="var(--on-surface)" stroke-width="2.8"/>
+              <path d="M54 19 C71 21 81 36 78 52 C68 41 60 30 54 19 Z" fill="var(--mango-blush)" opacity="0.82"/>
+              <!-- Carita -->
+              <circle cx="46" cy="45" r="3.4" fill="var(--on-surface)"/>
+              <circle cx="62" cy="45" r="3.4" fill="var(--on-surface)"/>
+              <path d="M45 55 Q54 63 63 55" fill="none" stroke="var(--on-surface)" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Piernas y tacos de fútbol -->
+              <line x1="45" y1="84" x2="42" y2="104" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="60" y1="84" x2="62" y2="104" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="33" y="102" width="16" height="9" rx="4" fill="var(--on-surface)"/>
+              <rect x="55" y="102" width="16" height="9" rx="4" fill="var(--on-surface)"/>
+              <!-- Balón de fútbol bajo el brazo -->
+              <circle cx="83" cy="68" r="14" fill="var(--ball-cream)" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <polygon points="83,60 89,64 87,71 79,71 77,64" fill="var(--on-surface)"/>
+              <line x1="83" y1="60" x2="83" y2="54" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="89" y1="64" x2="95" y2="62" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="77" y1="64" x2="71" y2="62" stroke="var(--on-surface)" stroke-width="1.8"/>
+            </svg>
+            <div>
+              <span class="mono-label">Anfitrión regional · Mango futbolista de Alajuela</span>
+              <p class="quote-host" style="margin-top: var(--space-xs);">
+                “Soy Manguito y te doy la bienvenida a la memoria cultural de la Dirección Regional de Educación de Alajuela. Acompáñame a recorrer la historia, tradiciones, sabores y arte de nuestros seis cantones. Empecemos.”
+              </p>
+            </div>
+          </div>
+
+          <div class="card is-leaf-highlight" style="margin-top: var(--space-lg);">
+            <span class="kicker">Guía rápida de uso en clase</span>
+            <p>
+              Todo el material de esta página funciona sin internet adicional para textos, mapas, filtros y fichas, e integra los videos y diapositivas oficiales en línea. Puede descargarse y publicarse directamente como <strong>index.html</strong> en GitHub Pages sin editar código.
+            </p>
+          </div>
+        </div>
+
+        <div class="media-frame-wrap">
+          <span class="kicker">Recurso multimedia 1 · Video de bienvenida</span>
+          <h3 style="margin-bottom: var(--space-sm);">Manguito te da la bienvenida a la Memoria Cultural</h3>
+          <div class="iframe-aspect">
+            <iframe
+              src="https://www.youtube.com/embed/bsKWoXnfW1M?si=a59SEQ3HDmVWQHhp"
+              title="Video de bienvenida de Manguito - Memoria Cultural DREA Alajuela"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <span>Canal: José Gerardo Hernández García · Duración introductoria</span>
+            <span class="tag is-green">Listo para proyectar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-row" aria-label="Resumen cuantitativo del centro de recursos">
+        <div class="metric-tile">
+          <span class="mono-label">Territorio educativo</span>
+          <div class="metric-val">6</div>
+          <div class="metric-cap">Cantones integrados en la DREA</div>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Estructura curricular</span>
+          <div class="metric-val">4</div>
+          <div class="metric-cap">Ejes temáticos transversales</div>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Hito ferroviario</span>
+          <div class="metric-val">1910</div>
+          <div class="metric-cap">Inauguración completa al Pacífico</div>
+        </div>
+        <div class="metric-tile">
+          <span class="mono-label">Pedagogía activa</span>
+          <div class="metric-val">4</div>
+          <div class="metric-cap">Rutas de aula abierta para el centro</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: EL VIAJE DE MANGUITO EN EL TREN DE LA MEMORIA -->
+    <section id="tren-memoria" class="reveal" aria-labelledby="titulo-tren">
+      <div class="section-head">
+        <span class="kicker">Cuento interactivo y memoria ferroviaria</span>
+        <h2 id="titulo-tren">El viaje de Manguito en el tren de la memoria</h2>
+        <p class="lead">
+          Explora el video resumen en acuarela y recorre estación por estación el antiguo Ferrocarril al Pacífico desde Alajuela hasta Orotina, descubriendo cómo los rieles unieron cosechas, puentes históricos y escuelas rurales.
+        </p>
+      </div>
+
+      <!-- Video resumen en acuarela -->
+      <div class="media-frame-wrap" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <div>
+            <span class="kicker">Recurso multimedia 2 · Video resumen en acuarela</span>
+            <h3>El viaje de Manguito en el tren de la memoria</h3>
+          </div>
+          <span class="tag">Relato audiovisual · Ferrocarril al Pacífico</span>
+        </div>
+        <div class="iframe-aspect">
+          <iframe
+            src="https://www.youtube.com/embed/vFLpsv_WNTw?si=oHe-fk38JgFXrKGO"
+            title="Video resumen en acuarela: El viaje de Manguito en el tren de la memoria"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="media-caption">
+          <span>Ideal como motivación previa antes de la lectura guiada o la ficha de comprensión lectora.</span>
+          <span class="mono-label" id="story-progress-badge">Parada 1 de 6</span>
+        </div>
+      </div>
+
+      <!-- Almanac / Route strip -->
+      <div class="season-strip" role="region" aria-label="Selector de paradas del tren de la memoria">
+        <div>
+          <span class="mono-label">Itinerario ferroviario DREA</span>
+          <div style="font-size: 0.88rem; color: var(--on-surface-variant);">Selecciona una parada para leer el episodio y ubicarla en la ruta</div>
+        </div>
+        <div class="season-cells" id="train-strip-buttons">
+          <button type="button" class="season-cell is-peak" onclick="selectTrainStop(0)">01 Alajuela</button>
+          <button type="button" class="season-cell" onclick="selectTrainStop(1)">02 San Rafael y Ciruelas</button>
+          <button type="button" class="season-cell" onclick="selectTrainStop(2)">03 Turrúcares</button>
+          <button type="button" class="season-cell" onclick="selectTrainStop(3)">04 Río Grande (Est. 19)</button>
+          <button type="button" class="season-cell" onclick="selectTrainStop(4)">05 Cascajal</button>
+          <button type="button" class="season-cell" onclick="selectTrainStop(5)">06 Orotina</button>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <!-- Mapa vectorial SVG del corredor ferroviario -->
+        <div class="route-map-box">
+          <span class="mono-label">Mapa esquemático · Corredor hacia el Pacífico</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);" id="map-stop-label">Punto de partida: Alajuela</h3>
+          <svg class="route-svg" viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa interactivo de las seis paradas del Ferrocarril al Pacífico por la DREA">
+            <!-- Fondo relieve suave -->
+            <rect x="8" y="8" width="524" height="314" rx="14" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Río Grande decorativo -->
+            <path d="M 275 18 Q 290 120 265 190 T 285 310" fill="none" stroke="var(--river-blue)" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
+            <text x="295" y="45" fill="var(--river-blue)" font-family="var(--font-label)" font-size="11">Río Grande (Atenas)</text>
+
+            <!-- Trazado vía férrea (curva Valle Central -> Pacífico) -->
+            <path d="M 465 72 C 410 72, 395 112, 355 124 C 325 133, 308 148, 285 162 C 250 183, 215 196, 178 214 C 138 234, 110 250, 72 264" fill="none" stroke="var(--rail-steel)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 465 72 C 410 72, 395 112, 355 124 C 325 133, 308 148, 285 162 C 250 183, 215 196, 178 214 C 138 234, 110 250, 72 264" fill="none" stroke="var(--background)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
+
+            <!-- Indicador cardinal y leyenda -->
+            <text x="24" y="34" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">PACÍFICO CENTRAL</text>
+            <text x="395" y="34" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">VALLE CENTRAL</text>
+            <text x="24" y="306" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Haz clic en cualquier estación para viajar con Manguito</text>
+
+            <!-- Estaciones -->
+            <!-- 0: Alajuela -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 1: Alajuela" onclick="selectTrainStop(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(0);}">
+              <circle id="map-dot-0" cx="465" cy="72" r="12" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="3"/>
+              <text x="465" y="100" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Alajuela</text>
+            </g>
+
+            <!-- 1: San Rafael y Ciruelas -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 2: San Rafael y Ciruelas" onclick="selectTrainStop(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(1);}">
+              <circle id="map-dot-1" cx="378" cy="116" r="10" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2.5"/>
+              <text x="392" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="700">San Rafael / Ciruelas</text>
+            </g>
+
+            <!-- 2: Turrúcares -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 3: Turrúcares" onclick="selectTrainStop(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(2);}">
+              <circle id="map-dot-2" cx="318" cy="144" r="10" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2.5"/>
+              <text x="305" y="126" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="700">Turrúcares</text>
+            </g>
+
+            <!-- 3: Río Grande (Atenas) -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 4: Río Grande de Atenas, Estación 19" onclick="selectTrainStop(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(3);}">
+              <circle id="map-dot-3" cx="258" cy="176" r="11" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2.5"/>
+              <text x="238" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="700">Río Grande (Est. 19)</text>
+            </g>
+
+            <!-- 4: Cascajal -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 5: Cascajal de La Ceiba" onclick="selectTrainStop(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(4);}">
+              <circle id="map-dot-4" cx="164" cy="222" r="10" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2.5"/>
+              <text x="176" y="248" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="700">Cascajal</text>
+            </g>
+
+            <!-- 5: Orotina -->
+            <g class="station-node" tabindex="0" role="button" aria-label="Estación 6: Orotina, Ciudad de las Frutas" onclick="selectTrainStop(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTrainStop(5);}">
+              <circle id="map-dot-5" cx="72" cy="264" r="11" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2.5"/>
+              <text x="72" y="244" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Orotina</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Lector de capítulo interactivo -->
+        <article class="story-reader-card" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="kicker" id="story-kicker">Capítulo 1 · Alajuela</span>
+            <span class="tag is-green" id="story-year-tag">Siglo XX · 1910</span>
+          </div>
+          <h3 id="story-title">El silbato que despertó la mañana</h3>
+          <div id="story-body" class="story-prose-block">
+            <p>
+              Una mañana luminosa en Alajuela, <strong>Manguito</strong> amarró bien sus tacos de fútbol, acomodó su balón bajo el brazo y escuchó un sonido lejano que parecía venir del pasado: <em>¡chucu-chucu-chucu, pi-piii!</em> Era el silbato del <strong>Ferrocarril al Pacífico</strong>, aquel tren que durante el siglo XX unió el Valle Central con la costa y marcó el ritmo de la vida cotidiana en tantas comunidades alajuelenses.
+            </p>
+            <p>
+              Curioso como siempre, Manguito corrió hasta la antigua vía férrea y, como por arte de magia, vio aparecer una locomotora azul y roja lista para emprender un viaje muy especial por la memoria de los cantones donde alguna vez circuló.
+            </p>
+          </div>
+          <div style="background-color: var(--background); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md); border: var(--border-soft);">
+            <span class="mono-label">Dato histórico de contexto</span>
+            <p id="story-fact" style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Inaugurado completamente hasta el Pacífico en 1910, el ferrocarril transformó el transporte agrícola y la convivencia de Alajuela, Atenas y Orotina.
+            </p>
+          </div>
+          <div class="story-controls">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" id="btn-prev-stop" onclick="stepTrainStop(-1)">Parada anterior</button>
+              <button type="button" class="btn btn-primary" id="btn-next-stop" onclick="stepTrainStop(1)">Siguiente parada</button>
+            </div>
+            <button type="button" class="btn-pill" id="btn-toggle-full-story" onclick="toggleFullStory()">Leer cuento completo de corrido</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Texto completo desplegable para lectura en voz alta -->
+      <div id="full-story-drawer" class="full-story-drawer" hidden>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Texto íntegro para lectura en el aula</span>
+            <h3>El viaje de Manguito en el tren de la memoria</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleFullStory()">Cerrar lectura continua</button>
+        </div>
+        <div class="story-prose-block">
+          <p>
+            Una mañana luminosa en Alajuela, <strong>Manguito</strong> amarró bien sus tacos de fútbol, acomodó su balón bajo el brazo y escuchó un sonido lejano que parecía venir del pasado: <em>¡chucu-chucu-chucu, pi-piii!</em> Era el silbato del <strong>Ferrocarril al Pacífico</strong>, aquel tren que durante el siglo XX unió el Valle Central con la costa y marcó el ritmo de la vida cotidiana en tantas comunidades alajuelenses.
+          </p>
+          <p>
+            Curioso como siempre, Manguito corrió hasta la antigua vía férrea y, como por arte de magia, vio aparecer una locomotora azul y roja lista para emprender un viaje muy especial por la memoria de los cantones donde alguna vez circuló.
+          </p>
+          <p>
+            El tren arrancó suavemente y Manguito se asomó por la ventanilla al cruzar <strong>San Rafael y Ciruelas de Alajuela</strong>. Allí recordó que, para los abuelos y abuelas de estas comunidades, la estación y los vagones de carga eran como el reloj del pueblo: el silbato anunciaba la hora de empezar la jornada y el tren era la arteria que transportaba café, cosechas del occidente alajuelense, mercancías y pasajeros hacia los mercados centrales y de exportación. Incluso hoy, aunque el trazado de los barrios cambió con el crecimiento urbano, el derecho de vía sigue recordando cómo el metal moldeó el paisaje de San Rafael.
+          </p>
+          <p>
+            Luego el convoy avanzó hacia <strong>Turrúcares</strong>, enlazando el valle agrícola con las laderas que descienden hacia el río, preparando el paso de las familias, los productos de finca y los antiguos caminos reales rumbo al cantón ateniense.
+          </p>
+          <p>
+            En la <strong>Estación N.° 19 de Río Grande de Atenas</strong>, el tren cruzó tierras donde antiguamente los boyeros descansaban con sus carretas cargadas de café antes de que el ferrocarril transformara los caminos comerciales. De pronto, Manguito sintió un cosquilleo en la panza: ¡estaban cruzando el imponente <strong>puente ferroviario de acero sobre el Río Grande</strong>, construido entre 1900 y 1902 y declarado Patrimonio Histórico Arquitectónico un siglo después! Desde 1903 el camino unió Atenas con Río Grande, convirtiendo a su estación —que conectaba Atenas, Naranjo, San Ramón y Palmares— en una de las siete más importantes de toda la línea, generando empleo para trabajadores ferroviarios, vendedores de comida, telegrafistas y correo. Aunque la primera estación de madera fue consumida por un incendio en 1933 y reconstruida poco después, hoy el Museo Ferroviario de Río Grande mantiene viva su memoria gracias a los vecinos de Concepción.
+          </p>
+          <p>
+            Descendiendo hacia el clima cálido del Pacífico Central, el tren pasó por <strong>Cascajal de La Ceiba de Orotina</strong>, donde Manguito sonrió al enterarse de una historia inolvidable: en la década de 1960, el propio ferrocarril sirvió como el <strong>primer hogar de la Escuela Ricardo Batalla Pérez</strong>, uniendo para siempre los rieles con la educación de la niñez rural.
+          </p>
+          <p>
+            Finalmente, la locomotora pitó con alegría al entrar en <strong>Orotina</strong>, la <em>“Ciudad de las Frutas”</em>. En los tiempos del tren, los campesinos llegaban a la estación con canastos llenos de <strong>naranjas, mangos rojos, mandarinas, marañones, sandías y melones</strong> para venderlos entre el bullicio de los pasajeros y el mercado local. Manguito recordó también los relatos del escritor <strong>Carlos Luis Altamirano</strong> en <em>Desde un ayer rural</em>, quien inmortalizó aquella época en que el tren de pasajeros marcaba la vida cotidiana del cantón.
+          </p>
+          <p>
+            Manguito bajó del vagón, dio un toque a su balón y miró hacia atrás mientras el tren de la memoria se perdía entre los árboles. Sabía que cada riel, puente y estación guardaba una historia que esperaba ser contada en las aulas de Alajuela.
+          </p>
+        </div>
+      </div>
+
+      <!-- Preguntas de comprensión lectora -->
+      <div style="margin-top: var(--space-xl);">
+        <span class="kicker">Actividad interactiva de comprensión lectora</span>
+        <h3>Tres preguntas rápidas con Manguito (Primaria y Secundaria)</h3>
+        <div class="quiz-grid" id="quiz-container">
+          <div class="quiz-card">
+            <span class="mono-label">Pregunta 1 · San Rafael y Ciruelas</span>
+            <strong>¿Por qué el texto afirma que el tren era “como el reloj del pueblo” para los abuelos y abuelas?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(0, 0, this)">Porque el silbato marcaba el inicio de la jornada y movía el café y pasajeros.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(0, 1, this)">Porque en la estación se fabricaban relojes para todo el Valle Central.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(0, 2, this)">Porque solo circulaba una vez cada diez años durante las fiestas.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-0" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="mono-label">Pregunta 2 · Atenas y Cascajal</span>
+            <strong>¿Qué vínculo especial unió al ferrocarril con la educación en Cascajal de La Ceiba en los años 60?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 0, this)">Se prohibió construir escuelas cerca de la vía férrea.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 1, this)">El ferrocarril sirvió como el primer hogar de la Escuela Ricardo Batalla Pérez.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 2, this)">Los estudiantes viajaban hasta San José todos los días en vagones de carga.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="mono-label">Pregunta 3 · Orotina</span>
+            <strong>¿Qué productos llevaban los campesinos en canastos a la estación de Orotina y quién narró esa época?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 0, this)">Naranjas, mangos, mandarinas, marañones, sandías y melones; narrado por Carlos Luis Altamirano.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 1, this)">Únicamente caña de azúcar y carbón mineral; narrado por Alberto Echandi.</button>
+              <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 2, this)">Café tostado y maquinaria de hierro para el Templo Metálico de Grecia.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: PRESENTACIÓN REGIONAL GOOGLE SLIDES -->
+    <section id="presentacion" class="reveal" aria-labelledby="titulo-presentacion">
+      <div class="section-head">
+        <span class="kicker">Recurso multimedia 3 · Presentación regional integrada</span>
+        <h2 id="titulo-presentacion">Diapositivas: Memoria Cultural DREA con Manguito</h2>
+        <p class="lead">
+          Presentación regional interactiva lista para proyectar en el aula o explorar diapositiva por diapositiva durante el desarrollo de la unidad didáctica.
+        </p>
+      </div>
+
+      <div class="slides-layout">
+        <div class="media-frame-wrap">
+          <div class="iframe-aspect">
+            <iframe
+              src="https://docs.google.com/presentation/d/e/2PACX-1vTJ3vkSDvGC-Cjs5ebnbAb69f7YquV1ntOvxPTDeCrqN1JAODb2p5YR9gskuxvKh7Lnfv4KefVF97EJ/pubembed?start=false&loop=false&delayms=3000"
+              title="Presentación regional: Memoria Cultural DREA con Manguito"
+              allowfullscreen></iframe>
+          </div>
+          <div class="media-caption">
+            <span>Presentación oficial: memoria-cultural-drea-con-manguito</span>
+            <span class="tag is-green">Navegación integrada</span>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Orientaciones para utilizar la presentación en clase">
+          <span class="kicker">Sugerencia metodológica</span>
+          <h3>Cómo articular las diapositivas</h3>
+          <ul class="school-list" style="margin-top: var(--space-sm);">
+            <li><strong>Inicio (10 min):</strong> Proyecta el video de bienvenida de Manguito y abre las primeras diapositivas para ubicar los 6 cantones de la DREA.</li>
+            <li><strong>Desarrollo (20 min):</strong> Conecta cada diapositiva con el explorador cantonal inferior y selecciona un eje temático para comparar localidades.</li>
+            <li><strong>Cierre (15 min):</strong> Asigna una de las 4 rutas de aula abierta para que cada grupo investigue la historia de su propia escuela y comunidad.</li>
+          </ul>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--border-soft);">
+            <span class="mono-label">Tip de accesibilidad</span>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Usa el control de pantalla completa en la esquina inferior de la presentación para proyectar en pizarra o proyector escolar.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: RECORRIDO POR LOS 6 CANTONES Y CENTROS EDUCATIVOS -->
+    <section id="cantones" class="reveal" aria-labelledby="titulo-cantones">
+      <div class="section-head">
+        <span class="kicker">Explorador territorial y escolar</span>
+        <h2 id="titulo-cantones">Recorrido por los seis cantones y sus centros educativos</h2>
+        <p class="lead">
+          Filtra por cantón, por los cuatro ejes temáticos de la Memoria Cultural DREA o busca una escuela y comunidad específica para descubrir su legado.
+        </p>
+      </div>
+
+      <div class="filter-panel" role="region" aria-label="Filtros del explorador cantonal">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label class="filter-label" for="search-canton">Buscar escuela, comunidad o tradición</label>
+            <input id="search-canton" type="search" class="text-input" placeholder="Ej. Puente de Piedra, mascarada, papaya, Estación 19…" oninput="applyCantonFilters()">
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary" onclick="resetCantonFilters()">Restablecer filtros</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="filter-label" style="display: block; margin-bottom: var(--space-xs);">Filtrar por cantón</span>
+          <div class="pill-group" id="canton-filter-pills">
+            <button type="button" class="btn-pill is-active" onclick="setCantonFilter('todos', this)">Todos (6)</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('alajuela', this)">Alajuela Centro</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('orotina', this)">Orotina</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('grecia', this)">Grecia</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('atenas', this)">Atenas</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('poas', this)">Poás</button>
+            <button type="button" class="btn-pill" onclick="setCantonFilter('san-mateo', this)">San Mateo</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="filter-label" style="display: block; margin-bottom: var(--space-xs);">Filtrar por eje temático</span>
+          <div class="pill-group" id="axis-filter-pills">
+            <button type="button" class="btn-pill is-active" onclick="setAxisFilter('todos', this)">Todos los ejes</button>
+            <button type="button" class="btn-pill" onclick="setAxisFilter('patrimonio', this)">Raíces históricas y patrimonio</button>
+            <button type="button" class="btn-pill" onclick="setAxisFilter('tradiciones', this)">Tradiciones y fe</button>
+            <button type="button" class="btn-pill" onclick="setAxisFilter('gastronomia', this)">Gastronomía</button>
+            <button type="button" class="btn-pill" onclick="setAxisFilter('artes', this)">Expresiones artísticas y deportivas</button>
+          </div>
+        </div>
+
+        <div class="mono-label" id="canton-results-count" aria-live="polite">Mostrando los 6 cantones · Todos los ejes</div>
+      </div>
+
+      <div class="card-grid" id="canton-cards-grid"></div>
+
+      <div class="empty-state" id="canton-empty-state" hidden>
+        <h3>No hay resultados con esa combinación</h3>
+        <p style="color: var(--on-surface-variant);">
+          Prueba limpiar el término de búsqueda o seleccionar “Todos (6)” para volver a ver las fichas de los seis cantones.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="resetCantonFilters()">Mostrar todos los cantones</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: SÍNTESIS TRANSVERSAL REGIONAL -->
+    <section id="sintesis" class="reveal" aria-labelledby="titulo-sintesis">
+      <div class="section-head">
+        <span class="kicker">Lectura comparada de la región</span>
+        <h2 id="titulo-sintesis">Síntesis transversal: lo que une a Alajuela</h2>
+        <p class="lead">
+          Aunque cada cantón guarda acentos propios —desde las frutas del Pacífico hasta los trapiches y cafetales de altura—, cuatro grandes ejes explican la identidad compartida de la DREA.
+        </p>
+      </div>
+
+      <div class="synthesis-grid">
+        <article class="card">
+          <span class="mono-label">Hilo 01 · Conectividad</span>
+          <h3 style="margin-top: var(--space-xs);">Del riel al aula y al mercado</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            El Ferrocarril al Pacífico (1902–1910) articuló San Rafael, Ciruelas, Atenas, Cascajal y Orotina. No solo transportó café y frutas; generó empleos de telegrafistas y vendedores, dio nombre a tradiciones como la “Pasada” y albergó escuelas rurales.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="mono-label">Hilo 02 · Tierra y oficio</span>
+          <h3 style="margin-top: var(--space-xs);">Café, caña, dulce y frutas</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Las familias campesinas forjaron economías solidarias: café desde 1826 y trapiches en Grecia; boyeros y agricultura en Atenas; producción de dulce y ganadería en Poás; mangos, sandías y melones en Orotina; y comunidades pioneras en San Mateo.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="mono-label">Hilo 03 · Escuela viva</span>
+          <h3 style="margin-top: var(--space-xs);">Centros educativos como archivo</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Escuelas centenarias (como Urbano Oviedo Alfaro desde 1910), Juntas de Educación y Patronatos Escolares resguardan documentos históricos, impulsan mascaradas tradicionales (Nueva Santa Rita) y organizan Festivales de las Artes y Semanas Cívicas.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="mono-label">Hilo 04 · Convivencia</span>
+          <h3 style="margin-top: var(--space-xs);">Fe, parques y mesa compartida</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Los parques centrales —como la “Media Luna” en Orotina o los alrededores del Templo Metálico en Grecia—, los turnos, los faroles del 15 de septiembre y recetas como el picadillo de papaya verde, las chorreadas y los tamales cohesionan a las familias.
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Sistematización CREI · Memoria Cultural Local</span>
+            <h3>Elementos identitarios transversales en los cantones</h3>
+          </div>
+          <span class="tag is-neutral">Base documental: Esc. Eulogia Ruiz Ruiz y DREA</span>
+        </div>
+        <table class="almanac-table">
+          <thead>
+            <tr>
+              <th>Elemento cultural</th>
+              <th>Descripción</th>
+              <th>Manifestación en la región</th>
+              <th>Valor identitario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Boyeros y carreta típica</strong></td>
+              <td>Conductores de yuntas de bueyes y transporte agrícola tradicional.</td>
+              <td>Movilización histórica de café y caña en Tacares, Puente de Piedra, Grecia y Atenas antes del tren.</td>
+              <td>Trabajo, esfuerzo y patrimonio cultural costarricense.</td>
+            </tr>
+            <tr>
+              <td><strong>Café, caña y trapiches</strong></td>
+              <td>Cultivos pilares y centros de molienda de caña de azúcar.</td>
+              <td>Fincas desde 1826 en Grecia; producción de tapa de dulce, sobados y melcochas en Grecia y Poás.</td>
+              <td>Desarrollo económico, familiar y convivencia comunitaria.</td>
+            </tr>
+            <tr>
+              <td><strong>Fruticultura del Pacífico</strong></td>
+              <td>Cultivo de frutas tropicales en suelos cálidos y fértiles.</td>
+              <td>Mangos, sandías, melones, naranjas y marañones en Orotina; Feria Nacional de las Frutas.</td>
+              <td>Identidad productiva y orgullo local.</td>
+            </tr>
+            <tr>
+              <td><strong>Tradición oral y leyendas</strong></td>
+              <td>Relatos, anécdotas y memoria comunitaria transmitida entre generaciones.</td>
+              <td>Leyenda del Puente de Piedra, charlas en la “Media Luna” y obra <em>Desde un ayer rural</em>.</td>
+              <td>Preservación de la memoria histórica.</td>
+            </tr>
+            <tr>
+              <td><strong>Gastronomía tradicional</strong></td>
+              <td>Saberes culinarios heredados en cocinas familiares y turnos.</td>
+              <td>Picadillo de papaya verde, tamales de diciembre, chorreadas, rosquillas, aguadulce y café chorreado.</td>
+              <td>Patrimonio culinario e identidad hogareña.</td>
+            </tr>
+            <tr>
+              <td><strong>Mujer rural y solidaridad</strong></td>
+              <td>Participación activa en labores agrícolas, escolares y ayuda mutua.</td>
+              <td>Recolección de café, peonadas colaborativas, Patronatos Escolares y transmisión de recetas y valores.</td>
+              <td>Cohesión social y fortalecimiento familiar.</td>
+            </tr>
+            <tr>
+              <td><strong>Educación y arte escolar</strong></td>
+              <td>Formación integral, civismo y rescate cultural desde las aulas.</td>
+              <td>Mascaradas en Esc. Nueva Santa Rita, bandas estudiantiles, faroles, bailes folclóricos (La Guaria Dorada, CECUC).</td>
+              <td>Movilidad social, pertenencia y legado vivo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: FICHAS DIDÁCTICAS PARA EL AULA -->
+    <section id="fichas-aula" class="reveal" aria-labelledby="titulo-fichas">
+      <div class="section-head">
+        <span class="kicker">Planificación práctica para docentes</span>
+        <h2 id="titulo-fichas">Fichas didácticas listas para el aula</h2>
+        <p class="lead">
+          Cambia entre los ciclos de Primaria y Secundaria para obtener actividades estructuradas que integran los videos de Manguito, el cuento ferroviario, las diapositivas y la identidad cantonal.
+        </p>
+      </div>
+
+      <div class="fichas-header-bar">
+        <div class="pill-group" role="group" aria-label="Seleccionar nivel educativo">
+          <button type="button" class="btn-pill is-active" id="btn-level-primaria" onclick="setFichaLevel('primaria')">Primaria (I y II Ciclo)</button>
+          <button type="button" class="btn-pill" id="btn-level-secundaria" onclick="setFichaLevel('secundaria')">Secundaria (III Ciclo y Diversificada)</button>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="printFichas()">Imprimir fichas de aula</button>
+      </div>
+
+      <div class="card-grid" id="fichas-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 7: LAS 4 RUTAS PEDAGÓGICAS DE AULA ABIERTA -->
+    <section id="rutas-abiertas" class="reveal" aria-labelledby="titulo-rutas">
+      <div class="section-head">
+        <span class="kicker">Proyectos participativos centro-comunidad</span>
+        <h2 id="titulo-rutas">Las cuatro rutas pedagógicas de aula abierta</h2>
+        <p class="lead">
+          Propuestas metodológicas para que estudiantes y docentes conviertan la memoria de su comunidad en productos culturales duraderos. Marca los pasos completados por tu grupo.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-lg); background-color: var(--surface-container-low); padding: var(--space-md) var(--space-lg); border-radius: var(--rounded-lg);">
+        <div>
+          <span class="mono-label">Bitácora de avance en rutas de aula</span>
+          <div id="routes-progress-text" style="font-weight: 700; color: var(--primary);">0 de 12 hitos completados</div>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" id="btn-reset-routes" onclick="resetRoutesProgress(this)">Reiniciar bitácora</button>
+        </div>
+      </div>
+
+      <div class="routes-grid" id="routes-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="kicker">Créditos y fuentes documentales</span>
+        <h3>Memoria Cultural · Dirección Regional de Educación de Alajuela</h3>
+        <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+          Recurso educativo diseñado para consulta libre de docentes, estudiantes y familias. Listo para descargarse como <strong>index.html</strong> y alojarse directamente en GitHub Pages sin dependencias de servidor ni edición adicional.
+        </p>
+        <ul class="source-list">
+          <li>Escuela Primo Vargas Valverde (Orotina)</li>
+          <li>Memoria de Cultura Local del Cantón de Atenas</li>
+          <li>Historia de la Estación N.° 19 y Puente de Río Grande</li>
+          <li>Costumbres y Tradiciones del Pueblo de Orotina</li>
+          <li>Cantón Central de Alajuela (Archivo Escolar)</li>
+          <li>Escuela Puente de Piedra (Grecia)</li>
+          <li>Escuela Raúl Rojas y Escuela Simón Bolívar (Grecia)</li>
+          <li>Escuela Urbano Oviedo Alfaro (Calle San José, Grecia)</li>
+          <li>Escuela Eulogia Ruiz Ruiz · CREI 2026 (Grecia)</li>
+          <li>Colegio Nocturno de Grecia</li>
+          <li>La Guácima y Ciruelas (Circuito 04, Alajuela)</li>
+          <li>Historia de Labrador (San Mateo)</li>
+          <li>Cantón de Poás (La Guaria Dorada y CECUC)</li>
+          <li>Escuela Nueva Santa Rita (Rescate de Mascarada)</li>
+          <li>Receta tradicional de picadillo de papaya verde</li>
+          <li>Sabanilla · Biografía de Alberto Echandi Montero</li>
+          <li>Cuento “El viaje de Manguito en el tren de la memoria”</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="kicker">Publicación directa en GitHub Pages</span>
+        <h3>Uso sin conexión y portabilidad</h3>
+        <p style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--on-surface-variant);">
+          Este documento integra todos sus estilos, tipografías, ilustraciones vectoriales de Manguito, el mapa interactivo del ferrocarril y la base de datos de cantones, fichas y rutas en un único archivo autónomo.
+        </p>
+        <div style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="downloadSelfAsIndex()">Descargar copia como index.html</button>
+          <span class="inline-status" id="download-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TRAIN_STOPS = [
+      {
+        id: 0,
+        kicker: `Capítulo 1 · Alajuela`,
+        yearTag: `Siglo XX · 1910`,
+        title: `El silbato que despertó la mañana`,
+        mapLabel: `Punto de partida: Alajuela`,
+        paragraphs: [
+          `Una mañana luminosa en Alajuela, <strong>Manguito</strong> amarró bien sus tacos de fútbol, acomodó su balón bajo el brazo y escuchó un sonido lejano que parecía venir del pasado: <em>¡chucu-chucu-chucu, pi-piii!</em> Era el silbato del <strong>Ferrocarril al Pacífico</strong>, aquel tren que durante el siglo XX unió el Valle Central con la costa y marcó el ritmo de la vida cotidiana en tantas comunidades alajuelenses.`,
+          `Curioso como siempre, Manguito corrió hasta la antigua vía férrea y, como por arte de magia, vio aparecer una locomotora azul y roja lista para emprender un viaje muy especial por la memoria de los cantones donde alguna vez circuló.`
+        ],
+        fact: `Inaugurado completamente hasta el Pacífico en 1910, el ferrocarril transformó el transporte agrícola y la convivencia de Alajuela, Atenas y Orotina.`
+      },
+      {
+        id: 1,
+        kicker: `Capítulo 2 · San Rafael y Ciruelas`,
+        yearTag: `Circuito 04 · Arteria agrícola`,
+        title: `El reloj del pueblo junto a la vía`,
+        mapLabel: `Primera parada: San Rafael y Ciruelas de Alajuela`,
+        paragraphs: [
+          `El tren arrancó suavemente y Manguito se asomó por la ventanilla al cruzar <strong>San Rafael y Ciruelas de Alajuela</strong>. Allí recordó que, para los abuelos y abuelas de estas comunidades, la estación y los vagones de carga eran como el reloj del pueblo: el silbato anunciaba la hora de empezar la jornada y el tren era la arteria que transportaba café, cosechas del occidente alajuelense, mercancías y pasajeros hacia los mercados centrales y de exportación.`,
+          `Incluso hoy, aunque el trazado de los barrios cambió con el crecimiento urbano, el derecho de vía sigue recordando cómo el metal moldeó el paisaje de San Rafael.`
+        ],
+        fact: `Para Ciruelas y San Rafael, la línea férrea fue el motor de integración económica, social y cultural entre las fincas rurales y los mercados nacionales.`
+      },
+      {
+        id: 2,
+        kicker: `Capítulo 3 · Turrúcares`,
+        yearTag: `Tramo occidental · Valle Central`,
+        title: `Camino hacia el descenso al río`,
+        mapLabel: `Paso por Turrúcares`,
+        paragraphs: [
+          `Avanzando hacia el oeste, el tren atravesó <strong>Turrúcares</strong>, enlace estratégico entre las llanuras agrícolas alajuelenses y las laderas que conducen al cañón del Río Grande.`,
+          `Desde las ventanillas de madera, Manguito imaginó el trajín de los productores que acercaban sus cosechas al trazado ferroviario para conectar los caseríos del Valle Central con el litoral pacífico.`
+        ],
+        fact: `Turrúcares formaba parte del corredor ferroviario que articulaba la producción agropecuaria entre Alajuela Centro y el cantón de Atenas.`
+      },
+      {
+        id: 3,
+        kicker: `Capítulo 4 · Río Grande de Atenas`,
+        yearTag: `Estación N.° 19 · Puente 1900–1902`,
+        title: `El puente de acero y la Estación N.° 19`,
+        mapLabel: `Segunda parada: Río Grande de Atenas (Estación N.° 19)`,
+        paragraphs: [
+          `El tren siguió su marcha hacia <strong>Atenas</strong>, pasando por tierras donde antiguamente los boyeros descansaban con sus carretas cargadas de café antes de que el ferrocarril transformara los caminos comerciales. De pronto, Manguito sintió un cosquilleo en la panza: ¡estaban cruzando el imponente <strong>puente ferroviario de acero sobre el Río Grande</strong>, construido entre 1900 y 1902 y declarado Patrimonio Histórico Arquitectónico un siglo después!`,
+          `En 1903 se construyó el camino entre Atenas y Río Grande. Conectando Atenas, Naranjo, San Ramón y Palmares, la Estación N.° 19 llegó a ser una de las siete más importantes de toda la línea, generando empleo para trabajadores ferroviarios, vendedores de comida, telegrafistas y correo. Aunque la primera estación de madera sufrió un incendio en 1933, su edificio reconstruido y el Museo Ferroviario de Río Grande siguen vivos gracias a vecinos de Concepción.`
+        ],
+        fact: `El tramo San José–Río Grande operaba desde 1902 (administración de Rafael Iglesias Castro). El puente de acero es hoy visible desde la Ruta 27.`
+      },
+      {
+        id: 4,
+        kicker: `Capítulo 5 · Cascajal de La Ceiba`,
+        yearTag: `Década de 1960 · Escuela y rieles`,
+        title: `Donde el ferrocarril se volvió aula`,
+        mapLabel: `Descenso por Cascajal de La Ceiba (Orotina)`,
+        paragraphs: [
+          `Descendiendo hacia el clima cálido del Pacífico Central, el tren pasó por <strong>Cascajal de La Ceiba de Orotina</strong>, donde Manguito sonrió al enterarse de una historia inolvidable.`,
+          `En la década de 1960, el propio ferrocarril sirvió como el <strong>primer hogar de la Escuela Ricardo Batalla Pérez</strong>, uniendo para siempre los rieles con la educación de la niñez rural.`
+        ],
+        fact: `En comunidades rurales de Orotina, las instalaciones ferroviarias no solo transportaron cosechas, sino que abrieron espacio para las primeras lecciones escolares.`
+      },
+      {
+        id: 5,
+        kicker: `Capítulo 6 · Orotina`,
+        yearTag: `Ciudad de las Frutas · Destino`,
+        title: `Canastos de mango, sandía y memoria rural`,
+        mapLabel: `Parada final: Orotina, Ciudad de las Frutas`,
+        paragraphs: [
+          `Finalmente, la locomotora pitó con alegría al entrar en <strong>Orotina</strong>, la <em>“Ciudad de las Frutas”</em>. En los tiempos del tren, los campesinos llegaban a la estación con canastos llenos de <strong>naranjas, mangos rojos, mandarinas, marañones, sandías y melones</strong> para venderlos entre el bullicio de los pasajeros y el mercado local. Manguito recordó también los relatos del escritor <strong>Carlos Luis Altamirano</strong> en <em>Desde un ayer rural</em>, quien inmortalizó aquella época en que el tren de pasajeros marcaba la vida cotidiana del cantón.`,
+          `Manguito bajó del vagón, dio un toque a su balón y miró hacia atrás mientras el tren de la memoria se perdía entre los árboles. Sabía que cada riel, puente y estación guardaba una historia que esperaba ser contada en las aulas de Alajuela.`
+        ],
+        fact: `Orotina consolidó su prosperidad agrícola y comercial alrededor del Ferrocarril al Pacífico a inicios del siglo XX, tradición viva en su Feria Nacional de las Frutas.`
+      }
+    ];
+
+    const CANTON_DATA = [
+      {
+        id: `alajuela`,
+        name: `Alajuela Centro`,
+        subtitle: `Puerta del Valle Central y patrimonio escolar`,
+        schools: [
+          `Centro educativo alajuelense (dir. Flory León Rodríguez y sec. Vera Violeta Ugalde Bolaños): resguardo de patrimonio documental e historia institucional.`,
+          `Escuelas de La Guácima, Ciruelas y San Rafael (Circuito 04): memoria agrícola y ferroviaria del sector occidental.`,
+          `Escuela Nueva Santa Rita: proyecto de rescate de la mascarada tradicional costarricense (más de 15 años, Lic. María Isabel Cruz y MSc. María Isabel Ulate López).`,
+          `Comunidad de Sabanilla: memoria histórica y cívica ligada a Alberto Echandi Montero.`
+        ],
+        axes: {
+          patrimonio: `Paso histórico del Ferrocarril al Pacífico (1910) por San Rafael y Ciruelas como arteria de exportación cafetalera; transición de La Guácima de entorno rural de fincas a polo moderno; biografía del Benemérito de la Patria Alberto Echandi Montero (1870–1944) en Sabanilla.`,
+          tradiciones: `Rescate estudiantil de la mascarada tradicional costarricense en el Grupo Transición de la Escuela Nueva Santa Rita con máscaras festivas y personajes de leyendas; preservación de archivos históricos escolares.`,
+          gastronomia: `Cultura alimentaria ligada al cultivo del café, los productos de huerta en las fincas tradicionales del cantón y las comidas típicas compartidas en ferias y celebraciones escolares.`,
+          artes: `Elaboración artesanal de máscaras de cantos, danza y leyendas en las aulas; desarrollo de entretenimiento masivo y automovilismo internacional en La Guácima; identidad deportiva simbolizada por Manguito.`
+        }
+      },
+      {
+        id: `orotina`,
+        name: `Orotina`,
+        subtitle: `La “Ciudad de las Frutas” en el Pacífico Central`,
+        schools: [
+          `Escuela Primo Vargas Valverde (Código 1183): promotora de la identidad agrícola, frutal y cultural de Orotina.`,
+          `Escuela Ricardo Batalla Pérez (Cascajal de La Ceiba): nacida en la década de 1960 en instalaciones del propio ferrocarril.`
+        ],
+        axes: {
+          patrimonio: `Prosperidad forjada por la llegada del Ferrocarril al Pacífico a inicios del siglo XX; memoria literaria de Carlos Luis Altamirano en Desde un ayer rural; punto de encuentro comunitario conocido como la “Media Luna” en el Parque Central.`,
+          tradiciones: `Feria Nacional de las Frutas (exposiciones agrícolas, desfiles y artesanías); Fiestas Patronales y la singular “Pasada” del Sagrado Corazón de Jesús recorriendo parte de la vía férrea en un vehículo adaptado; fiestas cívicas con tope y corridas de toros.`,
+          gastronomia: `Producción y venta tradicional en canastos y mercados de mangos rojos, sandías, melones, naranjas, mandarinas y marañones, junto con productos derivados de las frutas y comidas típicas en redondeles.`,
+          artes: `Presentaciones artísticas y desfiles durante la Feria Nacional de las Frutas, bailes populares en turnos y redondeles, y narrativa costumbrista rural.`
+        }
+      },
+      {
+        id: `grecia`,
+        name: `Grecia`,
+        subtitle: `Tierra de cafetales, trapiches y Templo Metálico`,
+        schools: [
+          `Escuela Urbano Oviedo Alfaro (Calle San José, Circuito 10): fundada en 1910; lema “Somos luz para el futuro”.`,
+          `Escuela Eulogia Ruiz Ruiz (Código 1152, Circuito 06): sistematización CREI 2026 sobre boyeros, Tacares y Puente de Piedra.`,
+          `Escuela Puente de Piedra: memoria visual “Antes y Actual” de la escuela, la iglesia y la comunidad.`,
+          `Escuela Raúl Rojas / El Poró (anexa en 1989 a Escuela Simón Bolívar) y Colegio Nocturno de Grecia.`
+        ],
+        axes: {
+          patrimonio: `Templo Metálico construido en hierro y acero en el siglo XIX; caficultura desde ~1826 en las riberas de los ríos Rosales, Poró y Pilas; boyeros, carretas típicas, trapiches y la leyenda tradicional del Puente de Piedra.`,
+          tradiciones: `Celebración de Semana Santa, posadas navideñas, turnos parroquiales, procesiones, desfiles patrios del 15 de septiembre, ferias del agricultor y peonadas solidarias entre familias.`,
+          gastronomia: `Tamales, olla de carne, arroz con pollo, picadillos, gallo pinto, chorreadas, tortillas palmeadas, rosquillas, bizcochos, café chorreado, aguadulce, tapa de dulce, sobados y melcochas de trapiche.`,
+          artes: `Casa de la Cultura (música, teatro, danza, literatura y artes plásticas), Festival Estudiantil de las Artes, conciertos de bandas comunales, ferias científicas y actividades deportivas.`
+        }
+      },
+      {
+        id: `atenas`,
+        name: `Atenas`,
+        subtitle: `Clima privilegiado, solidaridad y memoria ferroviaria`,
+        schools: [
+          `Centros educativos del Cantón de Atenas y comunidad de Fátima (con servicio itinerante de Educación Especial, Junta de Educación y Patronato Escolar).`,
+          `Comunidades educativas de Concepción, Río Grande y Balsa de Atenas.`
+        ],
+        axes: {
+          patrimonio: `Cantón fundado el 7 de agosto de 1868; Puente ferroviario de acero sobre el Río Grande (1900–1902, Patrimonio Histórico Arquitectónico); Estación N.° 19 de Río Grande (1903, reconstruida tras el incendio de 1933) y Museo Ferroviario resguardado por vecinos de Concepción.`,
+          tradiciones: `Procesiones, misas, turnos y bailes populares; desfiles cívicos del 15 de septiembre con faroles; valores atenienses de hospitalidad, solidaridad, trabajo y respeto por la naturaleza.`,
+          gastronomia: `Transmisión intergeneracional de recetas familiares tradicionales, elaboración colectiva de tamales en diciembre y venta de comidas típicas en turnos comunales.`,
+          artes: `Grupos locales dedicados a danza folclórica, música, pintura, teatro y artesanías; Festivales de las Artes, Ferias Científicas, Semana Cívica y Juegos Deportivos escolares.`
+        }
+      },
+      {
+        id: `poas`,
+        name: `Poás`,
+        subtitle: `Historia agraria, dulce, ganadería y folclor vivo`,
+        schools: [
+          `Centros educativos y programas culturales locales del cantón de Poás en vínculo con el Centro Diurno y agrupaciones artísticas comunitarias.`
+        ],
+        axes: {
+          patrimonio: `Difusión de símbolos cantonales mediante cápsulas culturales e historia agraria ligada tradicionalmente a la producción de dulce de caña y la ganadería.`,
+          tradiciones: `Rescate intergeneracional de costumbres costarricenses mediante la participación activa de personas adultas mayores y festivales cantonales.`,
+          gastronomia: `Tradición del dulce de trapiche y cocina campesina regional representada en platos como el picadillo de papaya verde (sofrito en manteca con especias, carne de res, achiote, comino y culantro servido en gallos con tortilla casera y café).`,
+          artes: `Grupo de Baile Folclórico La Guaria Dorada (Centro Diurno de Poás) y Compañía de Expresiones Culturales Costarricenses (CECUC), participante en el Festival Folclórico Recorriendo las 7 Provincias.`
+        }
+      },
+      {
+        id: `san-mateo`,
+        name: `San Mateo`,
+        subtitle: `Pioneros, fe comunitaria y ruta hacia el Pacífico`,
+        schools: [
+          `Comunidad educativa de Labrador (antiguamente conocida como Los Quinas) y zonas rurales de enlace con Jesús María y Balsa de Atenas.`
+        ],
+        axes: {
+          patrimonio: `Poblamiento de Los Quinas (hoy Labrador) por familias pioneras como Don Camilo Acuña y su familia procedentes de Balsa de Atenas; edificación del primer templo en 1954 con palma real.`,
+          tradiciones: `Profunda devoción comunitaria: veneración anual de la Virgen María cuya imagen era prestada con fervor católico por la familia “Los Pedros”, de origen español residente en Jesús María.`,
+          gastronomia: `Cocina campesina de transición al Pacífico Central basada en maíz, café, caña de azúcar y recetas familiares compartidas durante celebraciones patronales.`,
+          artes: `Narración oral sobre las familias fundadoras, cantos y celebraciones religiosas populares que mantienen unido al pueblo mediante el trabajo y la esperanza.`
+        }
+      }
+    ];
+
+    const FICHAS_DATA = {
+      primaria: [
+        {
+          id: `pri-1`,
+          cycle: `I y II Ciclo · Español y Estudios Sociales`,
+          title: `El boleto de Manguito: ruta del Ferrocarril al Pacífico`,
+          objective: `Identificar las seis paradas del tren de la memoria y comprender cómo el ferrocarril unió la producción agrícola con las escuelas y pueblos de Alajuela.`,
+          resources: `Video en acuarela + Cuento interactivo + Mapa SVG`,
+          steps: [
+            `Proyectar el video resumen en acuarela “El viaje de Manguito en el tren de la memoria”.`,
+            `Leer en voz alta por turnos las seis paradas en el lector interactivo del sitio.`,
+            `Resolver en parejas las 3 preguntas de comprensión lectora y dibujar una escena en el puente de Río Grande o en la estación de Orotina.`
+          ]
+        },
+        {
+          id: `pri-2`,
+          cycle: `I y II Ciclo · Educación Cívica y Artes`,
+          title: `Máscaras, faroles y sabores de mi cantón`,
+          objective: `Valorar las manifestaciones culturales cotidianas (mascaradas, frutas, turnos y comidas tradicionales) de la comunidad escolar.`,
+          resources: `Explorador de 6 cantones (filtros Tradiciones y Gastronomía)`,
+          steps: [
+            `Filtrar el explorador por su propio cantón y revisar el eje “Tradiciones y fe”.`,
+            `Comparar la mascarada de la Escuela Nueva Santa Rita con la “Pasada” de Orotina o los faroles del 15 de septiembre en Atenas y Grecia.`,
+            `Traer de casa una receta breve o anécdota familiar (tamales, chorreadas o picadillo de papaya verde) para armar un mural en clase.`
+          ]
+        }
+      ],
+      secundaria: [
+        {
+          id: `sec-1`,
+          cycle: `III Ciclo y Diversificada · Estudios Sociales y Español`,
+          title: `Infraestructura, economía cafetalera y memoria obrera`,
+          objective: `Analizar el impacto socioeconómico del Ferrocarril al Pacífico (1902–1910) en la articulación del occidente del Valle Central con el litoral pacífico.`,
+          resources: `Cuento histórico + Presentación Google Slides + Síntesis CREI`,
+          steps: [
+            `Revisar las diapositivas regionales y contrastar los hitos de 1900–1902 (Puente de Río Grande), 1910 (línea completa) y 1933 (incendio de la Estación N.° 19).`,
+            `Analizar en la tabla de síntesis CREI el paso de la carreta de boyeros al transporte ferroviario en San Rafael, Ciruelas, Atenas y Orotina.`,
+            `Redactar un ensayo breve o crónica sobre cómo la infraestructura define la identidad y los oficios de una comunidad (caso Escuela Ricardo Batalla Pérez o Museo Ferroviario).`
+          ]
+        },
+        {
+          id: `sec-2`,
+          cycle: `III Ciclo y Diversificada · Educación Cívica y Artes`,
+          title: `Patrimonio arquitectónico, biografías y archivos vivos`,
+          objective: `Evaluar el papel de las instituciones educativas y agrupaciones artísticas en la salvaguarda del patrimonio material e inmaterial de la DREA.`,
+          resources: `Explorador de 6 cantones + 4 Rutas de aula abierta`,
+          steps: [
+            `Activar el filtro “Raíces históricas y patrimonio” y comparar tres bienes clave: el Templo Metálico de Grecia, el Puente de Río Grande y el templo de palma real de Labrador (1954).`,
+            `Investigar el aporte cívico de figuras locales como Alberto Echandi Montero (Benemérito de la Patria) o el escritor Carlos Luis Altamirano.`,
+            `Seleccionar una de las 4 rutas pedagógicas de aula abierta para ejecutar un proyecto semestral en equipo.`
+          ]
+        }
+      ]
+    };
+
+    const ROUTES_DATA = [
+      {
+        id: `oral`,
+        num: `Ruta 01`,
+        title: `Archivo vivo de historia oral`,
+        description: `Recopilación de testimonios de personas adultas mayores, exferroviarios, boyeros y familias pioneras de cada distrito.`,
+        steps: [
+          { id: `oral-1`, label: `Definir 5 preguntas guía sobre la escuela, el tren o el trabajo agrícola de antes.` },
+          { id: `oral-2`, label: `Grabar entrevistas breves con autorización familiar en casa o en centros diurnos.` },
+          { id: `oral-3`, label: `Transcribir los relatos destacados y compartirlos en un acto cívico o mural sonoro.` }
+        ]
+      },
+      {
+        id: `digital`,
+        num: `Ruta 02`,
+        title: `Digitalización escolar`,
+        description: `Rescate y catalogación de fotografías “Antes y Actual”, actas antiguas, trofeos y memorias del centro educativo.`,
+        steps: [
+          { id: `dig-1`, label: `Reunir con la dirección y Junta de Educación fotografías históricas de la escuela e iglesia.` },
+          { id: `dig-2`, label: `Escanear o fotografiar con buena luz indicando año, lugar y nombres de protagonistas.` },
+          { id: `dig-3`, label: `Organizar una galería comparativa “Antes y Actual” al estilo de la Escuela Puente de Piedra.` }
+        ]
+      },
+      {
+        id: `carto`,
+        num: `Ruta 03`,
+        title: `Cartografía cultural`,
+        description: `Mapeo comunitario de puentes, antiguas estaciones, trapiches, templos, parques y espacios de encuentro ciudadano.`,
+        steps: [
+          { id: `carto-1`, label: `Listar 6 puntos emblemáticos del distrito (ej. estaciones, nacientes, parques o templos).` },
+          { id: `carto-2`, label: `Ubicar los sitios en un croquis del cantón con reseñas redactadas por estudiantes.` },
+          { id: `carto-3`, label: `Presentar el mapa comentado vinculándolo con los cuatro ejes de la Memoria Cultural DREA.` }
+        ]
+      },
+      {
+        id: `recetas`,
+        num: `Ruta 04`,
+        title: `Recetarios compartidos`,
+        description: `Sistematización intergeneracional de recetas familiares, ingredientes locales y saberes culinarios de cada cantón.`,
+        steps: [
+          { id: `rec-1`, label: `Investigar con abuelas y abuelos un plato tradicional (picadillo, chorreadas, tamales o dulce).` },
+          { id: `rec-2`, label: `Documentar ingredientes de la zona, pasos de preparación y ocasión en que se comparte.` },
+          { id: `rec-3`, label: `Compilar un recetario ilustrado del grupo para la biblioteca escolar y las familias.` }
+        ]
+      }
+    ];
+
+    let appState = {
+      currentStop: 0,
+      visitedStops: [0],
+      cantonFilter: `todos`,
+      axisFilter: `todos`,
+      searchQuery: ``,
+      fichaLevel: `primaria`,
+      quizAnswers: {},
+      routeChecks: {}
+    };
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.currentStop === `number`) appState.currentStop = saved.currentStop;
+            if (Array.isArray(saved.visitedStops)) appState.visitedStops = saved.visitedStops;
+            if (typeof saved.cantonFilter === `string`) appState.cantonFilter = saved.cantonFilter;
+            if (typeof saved.axisFilter === `string`) appState.axisFilter = saved.axisFilter;
+            if (typeof saved.fichaLevel === `string`) appState.fichaLevel = saved.fichaLevel;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.routeChecks && typeof saved.routeChecks === `object`) appState.routeChecks = saved.routeChecks;
+          }
+        } catch (err) {
+          // Graceful fallback when running outside NotebookLM (e.g. GitHub Pages)
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Non-blocking persistence error
+        }
+      }
+    }
+
+    function selectTrainStop(index) {
+      if (index < 0 || index >= TRAIN_STOPS.length) return;
+      appState.currentStop = index;
+      if (!appState.visitedStops.includes(index)) {
+        appState.visitedStops.push(index);
+      }
+      renderTrainStop();
+      persistState();
+    }
+
+    function stepTrainStop(delta) {
+      const next = appState.currentStop + delta;
+      if (next >= 0 && next < TRAIN_STOPS.length) {
+        selectTrainStop(next);
+      }
+    }
+
+    function renderTrainStop() {
+      const stop = TRAIN_STOPS[appState.currentStop];
+      if (!stop) return;
+
+      const kickerEl = document.getElementById(`story-kicker`);
+      const yearEl = document.getElementById(`story-year-tag`);
+      const titleEl = document.getElementById(`story-title`);
+      const bodyEl = document.getElementById(`story-body`);
+      const factEl = document.getElementById(`story-fact`);
+      const mapLabelEl = document.getElementById(`map-stop-label`);
+      const badgeEl = document.getElementById(`story-progress-badge`);
+      const prevBtn = document.getElementById(`btn-prev-stop`);
+      const nextBtn = document.getElementById(`btn-next-stop`);
+
+      if (kickerEl) kickerEl.textContent = stop.kicker;
+      if (yearEl) yearEl.textContent = stop.yearTag;
+      if (titleEl) titleEl.textContent = stop.title;
+      if (bodyEl) {
+        bodyEl.innerHTML = stop.paragraphs.map(function (p) { return `<p>` + p + `</p>`; }).join(``);
+      }
+      if (factEl) factEl.textContent = stop.fact;
+      if (mapLabelEl) mapLabelEl.textContent = stop.mapLabel;
+      if (badgeEl) badgeEl.textContent = `Parada ` + (appState.currentStop + 1) + ` de ` + TRAIN_STOPS.length;
+
+      if (prevBtn) prevBtn.disabled = appState.currentStop === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentStop === TRAIN_STOPS.length - 1;
+
+      const strip = document.getElementById(`train-strip-buttons`);
+      if (strip) {
+        const btns = strip.querySelectorAll(`button`);
+        btns.forEach(function (b, idx) {
+          b.classList.remove(`is-peak`, `is-visited`);
+          if (idx === appState.currentStop) {
+            b.classList.add(`is-peak`);
+          } else if (appState.visitedStops.includes(idx)) {
+            b.classList.add(`is-visited`);
+          }
+        });
+      }
+
+      for (let i = 0; i < TRAIN_STOPS.length; i++) {
+        const dot = document.getElementById(`map-dot-` + i);
+        if (!dot) continue;
+        if (i === appState.currentStop) {
+          dot.setAttribute(`fill`, `var(--primary)`);
+          dot.setAttribute(`r`, `13`);
+          dot.setAttribute(`stroke`, `var(--on-primary)`);
+        } else if (appState.visitedStops.includes(i)) {
+          dot.setAttribute(`fill`, `var(--mango-gold)`);
+          dot.setAttribute(`r`, `10`);
+          dot.setAttribute(`stroke`, `var(--background)`);
+        } else {
+          dot.setAttribute(`fill`, `var(--tertiary)`);
+          dot.setAttribute(`r`, `10`);
+          dot.setAttribute(`stroke`, `var(--background)`);
+        }
+      }
+    }
+
+    function toggleFullStory() {
+      const drawer = document.getElementById(`full-story-drawer`);
+      const btn = document.getElementById(`btn-toggle-full-story`);
+      if (!drawer) return;
+      const isHidden = drawer.hasAttribute(`hidden`);
+      if (isHidden) {
+        drawer.removeAttribute(`hidden`);
+        if (btn) btn.textContent = `Ocultar lectura continua`;
+      } else {
+        drawer.setAttribute(`hidden`, ``);
+        if (btn) btn.textContent = `Leer cuento completo de corrido`;
+      }
+    }
+
+    const QUIZ_KEY = [
+      { correct: 0, ok: `¡Correcto! El silbato ordenaba la jornada diaria y conectaba las cosechas con los mercados.`, fail: `Revisa la parada 2 (San Rafael y Ciruelas): el tren marcaba el ritmo laboral y comercial.` },
+      { correct: 1, ok: `¡Exacto! En Cascajal de La Ceiba el ferrocarril albergó la Escuela Ricardo Batalla Pérez en los años 60.`, fail: `Pista: vuelve a la parada 5 (Cascajal de La Ceiba) para descubrir cómo el tren se convirtió en aula.` },
+      { correct: 0, ok: `¡Muy bien! Las frutas tropicales llenaban los canastos y Carlos Luis Altamirano lo plasmó en “Desde un ayer rural”.`, fail: `Pista: explora la parada 6 (Orotina, Ciudad de las Frutas) para verificar los productos y el autor.` }
+    ];
+
+    function answerQuiz(qIdx, optIdx, btnEl) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuizFeedback(qIdx, optIdx, btnEl);
+      persistState();
+    }
+
+    function renderQuizFeedback(qIdx, optIdx, clickedBtn) {
+      const fb = document.getElementById(`quiz-fb-` + qIdx);
+      const q = QUIZ_KEY[qIdx];
+      if (!fb || !q) return;
+
+      const card = fb.closest(`.quiz-card`);
+      if (card) {
+        const allBtns = card.querySelectorAll(`.quiz-opt-btn`);
+        allBtns.forEach(function (b, idx) {
+          b.classList.remove(`is-correct`, `is-wrong`);
+          if (idx === optIdx) {
+            b.classList.add(optIdx === q.correct ? `is-correct` : `is-wrong`);
+          }
+        });
+      }
+
+      if (optIdx === q.correct) {
+        fb.textContent = q.ok;
+        fb.style.color = `var(--positive)`;
+      } else {
+        fb.textContent = q.fail;
+        fb.style.color = `var(--error)`;
+      }
+    }
+
+    function setCantonFilter(cantonId, btnEl) {
+      appState.cantonFilter = cantonId;
+      const group = document.getElementById(`canton-filter-pills`);
+      if (group) {
+        group.querySelectorAll(`button`).forEach(function (b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderCantonCards();
+      persistState();
+    }
+
+    function setAxisFilter(axisId, btnEl) {
+      appState.axisFilter = axisId;
+      const group = document.getElementById(`axis-filter-pills`);
+      if (group) {
+        group.querySelectorAll(`button`).forEach(function (b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderCantonCards();
+      persistState();
+    }
+
+    function applyCantonFilters() {
+      const input = document.getElementById(`search-canton`);
+      appState.searchQuery = input ? input.value.trim().toLowerCase() : ``;
+      renderCantonCards();
+    }
+
+    function resetCantonFilters() {
+      appState.cantonFilter = `todos`;
+      appState.axisFilter = `todos`;
+      appState.searchQuery = ``;
+      const input = document.getElementById(`search-canton`);
+      if (input) input.value = ``;
+
+      const cGroup = document.getElementById(`canton-filter-pills`);
+      if (cGroup) {
+        const btns = cGroup.querySelectorAll(`button`);
+        btns.forEach(function (b, i) { b.classList.toggle(`is-active`, i === 0); });
+      }
+      const aGroup = document.getElementById(`axis-filter-pills`);
+      if (aGroup) {
+        const btns = aGroup.querySelectorAll(`button`);
+        btns.forEach(function (b, i) { b.classList.toggle(`is-active`, i === 0); });
+      }
+      renderCantonCards();
+      persistState();
+    }
+
+    function renderCantonCards() {
+      const grid = document.getElementById(`canton-cards-grid`);
+      const empty = document.getElementById(`canton-empty-state`);
+      const countEl = document.getElementById(`canton-results-count`);
+      if (!grid || !empty) return;
+
+      const filtered = CANTON_DATA.filter(function (c) {
+        if (appState.cantonFilter !== `todos` && c.id !== appState.cantonFilter) return false;
+        if (!appState.searchQuery) return true;
+        const blob = (
+          c.name + ` ` +
+          c.subtitle + ` ` +
+          c.schools.join(` `) + ` ` +
+          c.axes.patrimonio + ` ` +
+          c.axes.tradiciones + ` ` +
+          c.axes.gastronomia + ` ` +
+          c.axes.artes
+        ).toLowerCase();
+        return blob.includes(appState.searchQuery);
+      });
+
+      const axisLabels = {
+        todos: `Todos los ejes`,
+        patrimonio: `Raíces históricas y patrimonio`,
+        tradiciones: `Tradiciones y fe`,
+        gastronomia: `Gastronomía`,
+        artes: `Expresiones artísticas y deportivas`
+      };
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ` + filtered.length + ` de ` + CANTON_DATA.length + ` cantones · Eje: ` + (axisLabels[appState.axisFilter] || `Todos`);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = ``;
+        empty.removeAttribute(`hidden`);
+        return;
+      }
+
+      empty.setAttribute(`hidden`, ``);
+
+      const axesOrder = [
+        { key: `patrimonio`, title: `Raíces históricas y patrimonio` },
+        { key: `tradiciones`, title: `Tradiciones y fe` },
+        { key: `gastronomia`, title: `Gastronomía` },
+        { key: `artes`, title: `Expresiones artísticas y deportivas` }
+      ];
+
+      grid.innerHTML = filtered.map(function (c) {
+        const visibleAxes = appState.axisFilter === `todos`
+          ? axesOrder
+          : axesOrder.filter(function (a) { return a.key === appState.axisFilter; });
+
+        const axesHtml = visibleAxes.map(function (a) {
+          const isHl = appState.axisFilter === a.key ? ` is-highlighted` : ``;
+          return `
+            <div class="axis-box` + isHl + `">
+              <span class="mono-label">` + a.title + `</span>
+              <p style="font-size: 0.92rem;">` + c.axes[a.key] + `</p>
+            </div>
+          `;
+        }).join(``);
+
+        const schoolsHtml = c.schools.map(function (s) {
+          return `<li>` + s + `</li>`;
+        }).join(``);
+
+        return `
+          <div class="canton-card-wrap">
+            <article class="canton-card">
+              <div class="canton-meta-row">
+                <div>
+                  <span class="kicker">Cantón DREA</span>
+                  <h3>` + c.name + `</h3>
+                </div>
+                <span class="tag is-green">` + c.schools.length + ` ref. educativas</span>
+              </div>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant);">` + c.subtitle + `</p>
+              <div>
+                <span class="mono-label">Centros educativos y comunidades</span>
+                <ul class="school-list" style="margin-top: var(--space-xs);">` + schoolsHtml + `</ul>
+              </div>
+              <div class="canton-axes-grid">` + axesHtml + `</div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function setFichaLevel(level) {
+      appState.fichaLevel = level;
+      const btnPri = document.getElementById(`btn-level-primaria`);
+      const btnSec = document.getElementById(`btn-level-secundaria`);
+      if (btnPri) btnPri.classList.toggle(`is-active`, level === `primaria`);
+      if (btnSec) btnSec.classList.toggle(`is-active`, level === `secundaria`);
+      renderFichas();
+      persistState();
+    }
+
+    function renderFichas() {
+      const grid = document.getElementById(`fichas-grid`);
+      if (!grid) return;
+      const list = FICHAS_DATA[appState.fichaLevel] || FICHAS_DATA.primaria;
+
+      grid.innerHTML = list.map(function (f) {
+        const stepsHtml = f.steps.map(function (s) { return `<li>` + s + `</li>`; }).join(``);
+        return `
+          <article class="ficha-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="kicker">` + f.cycle + `</span>
+              <span class="tag">` + f.resources + `</span>
+            </div>
+            <h3>` + f.title + `</h3>
+            <p style="font-size: 0.95rem;"><strong>Propósito pedagógico:</strong> ` + f.objective + `</p>
+            <div>
+              <span class="mono-label">Secuencia didáctica sugerida</span>
+              <ol class="ficha-steps" style="margin-top: var(--space-xs);">` + stepsHtml + `</ol>
+            </div>
+            <div class="ficha-actions">
+              <button type="button" class="btn btn-primary" onclick="copyFichaText('` + f.id + `')">Copiar ficha para planeamiento</button>
+              <span class="inline-status" id="ficha-msg-` + f.id + `" aria-live="polite"></span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function copyFichaText(fichaId) {
+      const all = FICHAS_DATA.primaria.concat(FICHAS_DATA.secundaria);
+      const ficha = all.find(function (item) { return item.id === fichaId; });
+      const msgEl = document.getElementById(`ficha-msg-` + fichaId);
+      if (!ficha || !msgEl) return;
+
+      const text = ficha.title + `\nNivel: ` + ficha.cycle + `\nPropósito: ` + ficha.objective + `\nPasos:\n- ` + ficha.steps.join(`\n- `);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          msgEl.textContent = `Ficha copiada al portapapeles.`;
+        }).catch(function () {
+          msgEl.textContent = `Usa “Imprimir fichas de aula” para guardar en PDF.`;
+        });
+      } else {
+        msgEl.textContent = `Usa “Imprimir fichas de aula” para guardar en PDF.`;
+      }
+    }
+
+    function printFichas() {
+      if (typeof window.print === `function`) {
+        window.print();
+      }
+    }
+
+    function renderRoutes() {
+      const grid = document.getElementById(`routes-grid`);
+      if (!grid) return;
+
+      let totalSteps = 0;
+      let doneSteps = 0;
+
+      grid.innerHTML = ROUTES_DATA.map(function (r) {
+        const stepsHtml = r.steps.map(function (st) {
+          totalSteps += 1;
+          const checked = Boolean(appState.routeChecks[st.id]);
+          if (checked) doneSteps += 1;
+          const doneCls = checked ? ` is-done` : ``;
+          const checkedAttr = checked ? ` checked` : ``;
+          return `
+            <label class="check-item` + doneCls + `">
+              <input type="checkbox"` + checkedAttr + ` onchange="toggleRouteCheck('` + st.id + `', this.checked)">
+              <span>` + st.label + `</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <article class="route-card">
+            <div>
+              <span class="kicker">` + r.num + ` · Aula abierta</span>
+              <h3>` + r.title + `</h3>
+              <p style="margin-top: var(--space-xs); font-size: 0.94rem; color: var(--on-surface-variant);">` + r.description + `</p>
+            </div>
+            <div class="route-check-list">` + stepsHtml + `</div>
+          </article>
+        `;
+      }).join(``);
+
+      const progEl = document.getElementById(`routes-progress-text`);
+      if (progEl) {
+        progEl.textContent = doneSteps + ` de ` + totalSteps + ` hitos completados`;
+      }
+    }
+
+    function toggleRouteCheck(stepId, isChecked) {
+      appState.routeChecks[stepId] = Boolean(isChecked);
+      renderRoutes();
+      persistState();
+    }
+
+    function resetRoutesProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar bitácora`;
+      appState.routeChecks = {};
+      renderRoutes();
+      persistState();
+    }
+
+    function downloadSelfAsIndex() {
+      const statusEl = document.getElementById(`download-status`);
+      try {
+        const htmlContent = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `index.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Descarga iniciada como index.html.`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Guarda esta página desde tu navegador (Archivo > Guardar como > index.html).`;
+      }
+    }
+
+    async function initApp() {
+      await loadSavedState();
+
+      // Sync filter pill UI from restored state
+      const cGroup = document.getElementById(`canton-filter-pills`);
+      if (cGroup) {
+        cGroup.querySelectorAll(`button`).forEach(function (b) {
+          const fnAttr = b.getAttribute(`onclick`) || ``;
+          b.classList.toggle(`is-active`, fnAttr.includes(`'` + appState.cantonFilter + `'`));
+        });
+      }
+      const aGroup = document.getElementById(`axis-filter-pills`);
+      if (aGroup) {
+        aGroup.querySelectorAll(`button`).forEach(function (b) {
+          const fnAttr = b.getAttribute(`onclick`) || ``;
+          b.classList.toggle(`is-active`, fnAttr.includes(`'` + appState.axisFilter + `'`));
+        });
+      }
+
+      const btnPri = document.getElementById(`btn-level-primaria`);
+      const btnSec = document.getElementById(`btn-level-secundaria`);
+      if (btnPri) btnPri.classList.toggle(`is-active`, appState.fichaLevel === `primaria`);
+      if (btnSec) btnSec.classList.toggle(`is-active`, appState.fichaLevel === `secundaria`);
+
+      renderTrainStop();
+      renderCantonCards();
+      renderFichas();
+      renderRoutes();
+
+      Object.keys(appState.quizAnswers).forEach(function (qKey) {
+        const qIdx = Number(qKey);
+        const optIdx = appState.quizAnswers[qKey];
+        if (!Number.isNaN(qIdx) && typeof optIdx === `number`) {
+          renderQuizFeedback(qIdx, optIdx, null);
+        }
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
