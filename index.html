@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="canopy">
+  <title>Memoria Cultural DREA · Centro de Recursos Educativos de Alajuela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Manguito & Alajuela identity tokens (all palette colors centralized in :root) */
+      --mango-gold: #f5b324;
+      --mango-amber: #e6821c;
+      --mango-coral: #d94a2b;
+      --mango-blush: #f79b72;
+      --mango-leaf: #4d8c57;
+      --rojinegro-red: #b82927;
+      --rojinegro-black: #222624;
+      --cleat-brown: #5e3b1f;
+      --turf-shadow: #bdd9c4;
+
+      /* Semantic tokens */
+      --positive: #2c6641;
+      --warning: #9c6118;
+      --focus: #366948;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-ring: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Canopy cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Hero section: asymmetric 2-column */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Canopy Almanac / Canton Phenology Strip */
+    .canton-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .canton-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .canton-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 48px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .canton-cell:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .canton-cell.is-explored {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .canton-cell.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Manguito Host Card */
+    .manguito-panel {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .manguito-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .manguito-svg {
+      width: 142px;
+      height: 158px;
+      display: block;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .manguito-panel:hover .manguito-svg {
+      transform: translateY(-2px) rotate(-1deg);
+    }
+    .manguito-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.05em;
+    }
+    .speech-box {
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+      border: var(--border-soft);
+    }
+    .speech-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .audience-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-warm {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-warm:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Pill filters */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-btn.is-active-warm {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Spatial Map & Analytical Breakdown Row */
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-container {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .alajuela-map-svg {
+      width: 100%;
+      height: auto;
+      min-height: 250px;
+      max-height: 310px;
+      display: block;
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    .canton-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .canton-node:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+    .canton-node circle.node-ring {
+      transition: fill var(--dur-micro) var(--ease-in-out), stroke var(--dur-micro) var(--ease-in-out), r var(--dur-micro) var(--ease-out);
+    }
+
+    /* Axis Bar Chart */
+    .chart-panel {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .axis-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .axis-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .axis-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .axis-bar-track {
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .axis-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Filter Workbench */
+    .filter-workbench {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-field, .select-field {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .select-field {
+      padding-right: var(--space-xl);
+    }
+    .pill-group-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Adaptive Card Grid for Contributions */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .resource-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      height: 100%;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .resource-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tag-canton {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-axis {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-school {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .fact-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .fact-list li {
+      margin-bottom: var(--space-xs);
+    }
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Reference Tables & Recipe Spotlight (Grecia Matrix + Picadillo de Papaya) */
+    .reference-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table.almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.almanac-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    table.almanac-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    table.almanac-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Fichas Didácticas Section */
+    .fichas-header-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .ficha-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .ficha-card.is-saved {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .ficha-block {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    .ficha-question {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Carpeta de Aula (Saved Workspace Bar) */
+    .carpeta-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .status-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container queries for card adaptation */
+    @container (min-width: 440px) {
+      .ficha-inner-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+      }
+    }
+    @container (max-width: 439px) {
+      .ficha-inner-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .explorer-split,
+      .reference-split {
+        grid-template-columns: 1fr;
+      }
+      .fichas-header-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .manguito-panel {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+      .filter-controls-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable SVG Symbols for Manguito (Mango futbolista de Alajuela) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <g id="manguito-mascot">
+        <!-- Grass shadow -->
+        <ellipse cx="110" cy="222" rx="68" ry="12" fill="var(--turf-shadow)" />
+
+        <!-- Soccer Ball at right foot -->
+        <g transform="translate(154, 184)">
+          <circle cx="20" cy="20" r="19" fill="var(--on-primary)" stroke="var(--rojinegro-black)" stroke-width="2.5" />
+          <polygon points="20,10 27,15 24,24 16,24 13,15" fill="var(--rojinegro-black)" />
+          <path d="M20,10 L20,2 M27,15 L36,12 M24,24 L31,33 M16,24 L9,33 M13,15 L4,12" stroke="var(--rojinegro-black)" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- Legs & Rojinegro Socks -->
+        <rect x="84" y="168" width="14" height="28" rx="5" fill="var(--mango-amber)" stroke="var(--rojinegro-black)" stroke-width="2" />
+        <rect x="83" y="182" width="16" height="16" rx="2" fill="var(--on-primary)" stroke="var(--rojinegro-black)" stroke-width="2" />
+        <rect x="83" y="186" width="16" height="4" fill="var(--rojinegro-red)" />
+
+        <rect x="116" y="166" width="14" height="28" rx="5" transform="rotate(-12 123 180)" fill="var(--mango-amber)" stroke="var(--rojinegro-black)" stroke-width="2" />
+        <rect x="118" y="180" width="16" height="15" rx="2" transform="rotate(-12 126 187)" fill="var(--on-primary)" stroke="var(--rojinegro-black)" stroke-width="2" />
+        <rect x="118" y="184" width="16" height="4" transform="rotate(-12 126 186)" fill="var(--rojinegro-red)" />
+
+        <!-- Tacos de fútbol (Cleats) -->
+        <g>
+          <path d="M74,198 Q91,194 103,200 L105,212 Q86,214 70,210 Q68,202 74,198 Z" fill="var(--rojinegro-black)" stroke="var(--rojinegro-black)" stroke-width="2" />
+          <path d="M75,204 L98,204" stroke="var(--mango-gold)" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="74" y="211" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+          <rect x="85" y="212" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+          <rect x="96" y="211" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+
+          <path d="M119,196 Q137,191 149,198 L151,210 Q131,212 117,207 Z" fill="var(--rojinegro-black)" stroke="var(--rojinegro-black)" stroke-width="2" />
+          <path d="M123,202 L144,201" stroke="var(--mango-gold)" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="122" y="209" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+          <rect x="133" y="210" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+          <rect x="143" y="208" width="4" height="5" rx="1" fill="var(--cleat-brown)" />
+        </g>
+
+        <!-- Shorts -->
+        <path d="M78,150 L138,150 L142,174 L114,174 L108,164 L102,174 L74,174 Z" fill="var(--rojinegro-black)" stroke="var(--rojinegro-black)" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M78,158 L138,158" stroke="var(--rojinegro-red)" stroke-width="2.5" />
+
+        <!-- Arms (waving left arm, dynamic right arm) -->
+        <path d="M72,114 Q45,102 38,82" fill="none" stroke="var(--mango-gold)" stroke-width="13" stroke-linecap="round" />
+        <path d="M72,114 Q45,102 38,82" fill="none" stroke="var(--rojinegro-black)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="36" cy="79" r="9" fill="var(--mango-gold)" stroke="var(--rojinegro-black)" stroke-width="2.2" />
+
+        <path d="M144,116 Q168,128 166,149" fill="none" stroke="var(--mango-amber)" stroke-width="13" stroke-linecap="round" />
+        <circle cx="165" cy="151" r="9" fill="var(--mango-amber)" stroke="var(--rojinegro-black)" stroke-width="2.2" />
+
+        <!-- Camisa Rojinegra (Alajuela striped jersey) -->
+        <g>
+          <path d="M72,104 L144,104 L152,126 L138,130 L138,153 L78,153 L78,130 L64,126 Z" fill="var(--rojinegro-red)" stroke="var(--rojinegro-black)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Black vertical stripes -->
+          <rect x="85" y="105" width="9" height="47" fill="var(--rojinegro-black)" />
+          <rect x="103" y="105" width="10" height="47" fill="var(--rojinegro-black)" />
+          <rect x="122" y="105" width="9" height="47" fill="var(--rojinegro-black)" />
+          <!-- Collar & chest badge -->
+          <path d="M95,104 Q108,114 121,104" fill="var(--on-primary)" stroke="var(--rojinegro-black)" stroke-width="2" />
+          <circle cx="123" cy="122" r="7" fill="var(--mango-gold)" stroke="var(--on-primary)" stroke-width="1.5" />
+        </g>
+
+        <!-- Stem and Tropical Mango Leaves -->
+        <path d="M108,26 Q110,14 118,8" fill="none" stroke="var(--cleat-brown)" stroke-width="5" stroke-linecap="round" />
+        <path d="M109,22 Q86,6 74,20 Q92,32 109,22 Z" fill="var(--primary)" stroke="var(--rojinegro-black)" stroke-width="2" />
+        <path d="M111,20 Q135,4 148,18 Q130,30 111,20 Z" fill="var(--mango-leaf)" stroke="var(--rojinegro-black)" stroke-width="2" />
+
+        <!-- Mango Head / Body -->
+        <path d="M108,24 C142,24 156,48 152,78 C148,101 128,113 108,113 C86,113 65,99 64,74 C63,46 80,24 108,24 Z" fill="var(--mango-gold)" stroke="var(--rojinegro-black)" stroke-width="2.8" />
+        <!-- Ripe Mango Coral-Orange Cheek Flush -->
+        <path d="M110,27 C138,28 150,48 147,74 C145,86 138,94 129,99 C136,75 130,44 110,27 Z" fill="var(--mango-coral)" opacity="0.65" />
+        <path d="M74,64 C71,48 80,34 94,31" fill="none" stroke="var(--on-primary)" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+
+        <!-- Joyful Face -->
+        <!-- Eyebrows -->
+        <path d="M84,52 Q91,47 98,52" fill="none" stroke="var(--rojinegro-black)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M116,52 Q123,47 130,52" fill="none" stroke="var(--rojinegro-black)" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Eyes -->
+        <ellipse cx="92" cy="63" rx="6" ry="7.5" fill="var(--rojinegro-black)" />
+        <circle cx="94" cy="60" r="2.2" fill="var(--on-primary)" />
+        <ellipse cx="122" cy="63" rx="6" ry="7.5" fill="var(--rojinegro-black)" />
+        <circle cx="124" cy="60" r="2.2" fill="var(--on-primary)" />
+        <!-- Rosy cheeks -->
+        <ellipse cx="79" cy="75" rx="6" ry="3.8" fill="var(--mango-blush)" />
+        <ellipse cx="135" cy="75" rx="6" ry="3.8" fill="var(--mango-blush)" />
+        <!-- Cheerful Smile -->
+        <path d="M90,80 Q107,99 124,80 Z" fill="var(--rojinegro-black)" stroke="var(--rojinegro-black)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M94,81 Q107,86 120,81 Q114,87 100,87 Z" fill="var(--on-primary)" />
+        <ellipse cx="107" cy="90" rx="7" ry="4" fill="var(--mango-coral)" />
+      </g>
+    </defs>
+  </svg>
+
+  <main class="page-grid" id="app-root">
+    <!-- 1. Header & Hero with Manguito Welcome -->
+    <header class="hero-grid" aria-label="Bienvenida al Centro de Recursos Educativos">
+      <div class="hero-copy">
+        <div>
+          <p class="kicker">Dirección Regional de Educación de Alajuela · DREA</p>
+          <h1>Memoria Cultural de Alajuela: Centro de Recursos Educativos</h1>
+          <p class="hero-lede">
+            Archivo vivo construido desde las aulas y comunidades de seis cantones alajuelenses. Explore sus raíces históricas, tradiciones, gastronomía, arte y deporte, y consulte fichas didácticas breves listas para primaria y secundaria.
+          </p>
+        </div>
+
+        <!-- Canopy Almanac / Canton Phenology Strip -->
+        <nav class="canton-strip" aria-label="Navegación rápida por cantón">
+          <span class="mono-label" id="canton-progress-label">RECORRIDO REGIONAL · 1/6 CANTONES</span>
+          <div class="canton-cells" id="canton-strip-cells">
+            <button type="button" class="canton-cell is-active" data-canton="todos" onclick="selectCanton('todos')">TODOS</button>
+            <button type="button" class="canton-cell" data-canton="Alajuela Centro" onclick="selectCanton('Alajuela Centro')" title="Alajuela Centro">ALJ</button>
+            <button type="button" class="canton-cell" data-canton="Orotina" onclick="selectCanton('Orotina')" title="Orotina">ORO</button>
+            <button type="button" class="canton-cell" data-canton="Grecia" onclick="selectCanton('Grecia')" title="Grecia">GRE</button>
+            <button type="button" class="canton-cell" data-canton="Atenas" onclick="selectCanton('Atenas')" title="Atenas">ATE</button>
+            <button type="button" class="canton-cell" data-canton="Poás" onclick="selectCanton('Poás')" title="Poás">POÁ</button>
+            <button type="button" class="canton-cell" data-canton="San Mateo" onclick="selectCanton('San Mateo')" title="San Mateo">SMA</button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Featured Pale-Leaf Card: Manguito Anfitrión -->
+      <section class="card is-leaf-highlight" aria-label="Manguito anfitrión y guía">
+        <div class="manguito-panel">
+          <div class="manguito-figure">
+            <svg class="manguito-svg" viewBox="0 0 220 240" role="img" aria-label="Manguito, mango alegre con camisa rojinegra, tacos y balón de fútbol">
+              <use href="#manguito-mascot" />
+            </svg>
+            <span class="manguito-badge">MANGUITO · GUÍA DREA</span>
+          </div>
+          <div>
+            <div class="speech-box">
+              <div class="speech-header">
+                <span class="mono-label" id="manguito-context-tag">BIENVENIDA REGIONAL</span>
+                <span class="mono-label" id="manguito-audience-badge">COMUNIDAD</span>
+              </div>
+              <p id="manguito-speech">
+                ¡Pura vida, comunidad educativa! Soy Manguito y vengo con mi camisa rojinegra y mi balón para recorrer con ustedes la memoria cultural de Alajuela. Elijan un cantón o un eje temático para descubrir historias de nuestras escuelas y fichas para el aula.
+              </p>
+            </div>
+            <div class="audience-switch" role="group" aria-label="Perfil de visita">
+              <button type="button" class="pill-btn is-active" data-audience="todos" onclick="setAudience('todos')">Toda la comunidad</button>
+              <button type="button" class="pill-btn" data-audience="Primaria" onclick="setAudience('Primaria')">Primaria</button>
+              <button type="button" class="pill-btn" data-audience="Secundaria" onclick="setAudience('Secundaria')">Secundaria</button>
+              <button type="button" class="pill-btn" data-audience="Docente" onclick="setAudience('Docente')">Docentes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- 2. KPI Summary Row -->
+    <section aria-label="Resumen del acervo cultural">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="mono-label">Territorio DREA</span>
+          <span class="kpi-value" id="kpi-cantons">6</span>
+          <span class="kpi-caption">Cantones documentados</span>
+        </div>
+        <div class="kpi-card">
+          <span class="mono-label">Aportes recopilados</span>
+          <span class="kpi-value" id="kpi-visible-resources">18</span>
+          <span class="kpi-caption" id="kpi-resources-caption">Centros educativos y comunidades</span>
+        </div>
+        <div class="kpi-card">
+          <span class="mono-label">Ejes temáticos</span>
+          <span class="kpi-value">4</span>
+          <span class="kpi-caption">Patrimonio, fe, gastronomía y arte</span>
+        </div>
+        <div class="kpi-card">
+          <span class="mono-label">Fichas didácticas</span>
+          <span class="kpi-value" id="kpi-visible-fichas">12</span>
+          <span class="kpi-caption" id="kpi-saved-caption">0 guardadas en Mi Carpeta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Spatial Canton Explorer & Ejes Breakdown -->
+    <section class="explorer-split" aria-label="Mapa cantonal y distribución temática">
+      <!-- Vector Map of the 6 Cantons -->
+      <div class="card map-container">
+        <div>
+          <p class="kicker">Mapa territorial interactivo</p>
+          <h2>Ruta cultural por cantones de Alajuela</h2>
+          <p class="hero-lede" style="font-size:0.9375rem;">
+            Haga clic en un cantón para filtrar sus aportes escolares y escuchar la recomendación de Manguito.
+          </p>
+        </div>
+
+        <svg class="alajuela-map-svg" viewBox="0 0 640 310" role="img" aria-label="Mapa esquemático de los seis cantones de Alajuela en la DREA">
+          <!-- Subtle topographic / valley bands -->
+          <path d="M20,250 Q180,210 340,170 T610,95" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 5" />
+          <!-- Historic Ferrocarril al Pacífico route -->
+          <path d="M510,168 Q410,178 300,190 Q200,205 110,235" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="8 6" />
+          <text x="240" y="228" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">HUELLA DEL FERROCARRIL AL PACÍFICO</text>
+
+          <!-- Regional terrain labels -->
+          <text x="415" y="42" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">FALDA VOLCÁN POÁS · ALTURA</text>
+          <text x="46" y="135" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">PACÍFICO CENTRAL</text>
+
+          <!-- Connections between cantons -->
+          <line x1="470" y1="84" x2="365" y2="122" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="365" y1="122" x2="505" y2="165" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="365" y1="122" x2="295" y2="190" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="295" y1="190" x2="190" y2="196" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="190" y1="196" x2="112" y2="235" stroke="var(--outline-variant)" stroke-width="2" />
+
+          <!-- Canton Nodes -->
+          <!-- Poás (north-east highland) -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón Poás" data-map-canton="Poás" onclick="selectCanton('Poás')" onkeydown="handleMapKey(event, 'Poás')">
+            <circle class="node-ring" cx="470" cy="84" r="24" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="470" y="88" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">POÁ</text>
+            <text x="502" y="83" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Poás</text>
+            <text x="502" y="99" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Fresas, folclor y altura</text>
+          </g>
+
+          <!-- Grecia -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón Grecia" data-map-canton="Grecia" onclick="selectCanton('Grecia')" onkeydown="handleMapKey(event, 'Grecia')">
+            <circle class="node-ring" cx="365" cy="122" r="26" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="365" y="126" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">GRE</text>
+            <text x="235" y="114" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Grecia</text>
+            <text x="210" y="130" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Boyeros, café y trapiches</text>
+          </g>
+
+          <!-- Alajuela Centro -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón Alajuela Centro" data-map-canton="Alajuela Centro" onclick="selectCanton('Alajuela Centro')" onkeydown="handleMapKey(event, 'Alajuela Centro')">
+            <circle class="node-ring" cx="505" cy="165" r="28" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="505" y="169" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">ALJ</text>
+            <text x="505" y="210" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Alajuela Centro</text>
+            <text x="505" y="226" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Escuelas históricas y Guácima</text>
+          </g>
+
+          <!-- Atenas -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón Atenas" data-map-canton="Atenas" onclick="selectCanton('Atenas')" onkeydown="handleMapKey(event, 'Atenas')">
+            <circle class="node-ring" cx="295" cy="190" r="24" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="295" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">ATE</text>
+            <text x="295" y="156" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Atenas</text>
+          </g>
+
+          <!-- San Mateo -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón San Mateo" data-map-canton="San Mateo" onclick="selectCanton('San Mateo')" onkeydown="handleMapKey(event, 'San Mateo')">
+            <circle class="node-ring" cx="190" cy="196" r="23" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="190" y="200" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">SMA</text>
+            <text x="190" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">San Mateo</text>
+          </g>
+
+          <!-- Orotina -->
+          <g class="canton-node" tabindex="0" role="button" aria-label="Filtrar cantón Orotina" data-map-canton="Orotina" onclick="selectCanton('Orotina')" onkeydown="handleMapKey(event, 'Orotina')">
+            <circle class="node-ring" cx="112" cy="235" r="26" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <text x="112" y="239" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">ORO</text>
+            <text x="112" y="276" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Orotina</text>
+            <text x="112" y="292" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Ciudad de las Frutas y fútbol</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Axis Distribution Breakdown -->
+      <div class="card chart-panel">
+        <div>
+          <p class="kicker">Panorama por eje temático</p>
+          <h2 id="chart-heading">Distribución de aportes · Toda la región</h2>
+          <p class="hero-lede" style="font-size:0.9375rem;">
+            Haga clic en un eje para filtrar el catálogo de recursos y fichas didácticas.
+          </p>
+        </div>
+
+        <div class="axis-bars" id="axis-bars-container"></div>
+
+        <div class="tag-row">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="resetAllFilters()">Ver todos los cantones y ejes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Filter Workbench -->
+    <section class="card filter-workbench" aria-label="Filtros del centro de recursos">
+      <div class="pill-group-row">
+        <span class="mono-label">Cantón:</span>
+        <div class="pill-group-row" id="canton-filter-pills"></div>
+      </div>
+
+      <div class="pill-group-row">
+        <span class="mono-label">Eje temático:</span>
+        <div class="pill-group-row" id="axis-filter-pills"></div>
+      </div>
+
+      <div class="filter-controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Buscar centro educativo, comunidad, plato o tradición</label>
+          <input id="search-input" class="input-field" type="search" oninput="onSearchInput(this.value)" placeholder="Ejemplo: boyeros, Ascensión Esquivel, tamales, tren, fútbol…" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="level-select">Nivel educativo en fichas</label>
+          <select id="level-select" class="select-field" onchange="onLevelChange(this.value)">
+            <option value="todos">Todos los niveles</option>
+            <option value="Primaria">Primaria (I y II Ciclo)</option>
+            <option value="Secundaria">Secundaria (III Ciclo y Diversificada)</option>
+            <option value="Docente">Todos los niveles (enfoque docente)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetAllFilters()">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          Limpiar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Aportes por Cantón y Centro Educativo -->
+    <section aria-label="Aportes culturales por cantón y centro educativo">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-md);">
+        <div>
+          <p class="kicker">Acervo territorial y escolar</p>
+          <h2 id="resources-heading">Aportes de centros educativos y comunidades</h2>
+        </div>
+        <span class="mono-label" id="resources-count-label">18 REGISTROS VISIBLES</span>
+      </div>
+
+      <div class="card-grid" id="resources-grid"></div>
+    </section>
+
+    <!-- 6. Síntesis Patrimonial: Cuadro de Grecia y Receta Tradicional -->
+    <section class="reference-split" aria-label="Sistematización cultural y receta tradicional">
+      <div class="card">
+        <p class="kicker">Escuela Eulogia Ruiz Ruiz · Circuito 06 de Grecia</p>
+        <h2>Cuadro de Sistematización de la Memoria Cultural Local</h2>
+        <p style="color:var(--on-surface-variant);font-size:0.9375rem;">
+          Elaborado por la Comisión Regional de Educación Intercultural (CREI) con énfasis en Tacares y Puente de Piedra.
+        </p>
+        <div class="table-scroll" style="margin-top:var(--space-md);">
+          <table class="almanac-table">
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th>Manifestación local</th>
+                <th>Valor identitario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Boyeros y carreta típica</strong></td>
+                <td>Yuntas de bueyes, transporte de café, caña y presencia en festividades tradicionales.</td>
+                <td>Trabajo, esfuerzo y patrimonio cultural costarricense.</td>
+              </tr>
+              <tr>
+                <td><strong>Café y caña en trapiches</strong></td>
+                <td>Siembra desde 1826 junto a los ríos Rosales, Poró y Pilas; molienda para tapa de dulce, sobados y melcochas.</td>
+                <td>Desarrollo familiar y convivencia comunitaria.</td>
+              </tr>
+              <tr>
+                <td><strong>Tradición oral y mujer rural</strong></td>
+                <td>Leyenda del Puente de Piedra, historias campesinas y recolección familiar del café.</td>
+                <td>Preservación de la memoria histórica y valores familiares.</td>
+              </tr>
+              <tr>
+                <td><strong>Solidaridad y escuelas rurales</strong></td>
+                <td>Peonadas colaborativas entre vecinos, educación rural y respeto a los recursos naturales.</td>
+                <td>Cohesión social, movilidad y arraigo territorial.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="kicker">Patrimonio culinario en el aula</p>
+        <h2>Receta tradicional: Picadillo de papaya verde</h2>
+        <p style="color:var(--on-surface-variant);font-size:0.9375rem;">
+          Recopilación de saberes culinarios alajuelenses listos para trabajar secuencias instructivas o ferias gastronómicas escolares.
+        </p>
+        <ol class="fact-list" style="margin-top:var(--space-md);color:var(--on-surface);">
+          <li><strong>Sofreír la base:</strong> en manteca de cerdo se sofríen especias, chile dulce, cebolla y ajo.</li>
+          <li><strong>Preparar la carne:</strong> se cocina carne de res en olla de presión hasta quedar suave y se pica finita antes de unirla al sofrito.</li>
+          <li><strong>Integrar la papaya:</strong> se añade achiote y la papaya verde picada; se sazona con consomé y comino.</li>
+          <li><strong>Servir en comunidad:</strong> se termina con culantro picado finito y se acompaña con tortillas caseras para hacer gallos y café chorreado.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Banco de Fichas Didácticas Breves + Mi Carpeta de Aula -->
+    <section id="fichas-section" aria-label="Fichas didácticas breves para el aula">
+      <div class="fichas-header-card" style="margin-bottom:var(--space-lg);">
+        <svg viewBox="0 0 220 240" width="88" height="96" aria-hidden="true">
+          <use href="#manguito-mascot" />
+        </svg>
+        <div>
+          <p class="kicker">Manguito presenta · Recursos pedagógicos</p>
+          <h2>Fichas didácticas breves para aprovechar la Memoria Cultural en el aula</h2>
+          <p style="color:var(--on-surface-variant);font-size:0.9375rem;">
+            Cada ficha conecta un aporte cantonal real con un objetivo curricular, una actividad práctica de 15 a 30 minutos y una pregunta generadora de Manguito.
+          </p>
+        </div>
+        <button type="button" class="btn btn-warm" id="toggle-saved-btn" onclick="toggleSavedOnly()">
+          <i data-lucide="bookmark" width="16" height="16" aria-hidden="true"></i>
+          Ver Mi Carpeta (<span id="saved-count-btn">0</span>)
+        </button>
+      </div>
+
+      <!-- Mi Carpeta de Aula (persistent via notebookAppApi) -->
+      <div class="carpeta-bar" style="margin-bottom:var(--space-lg);">
+        <div>
+          <span class="mono-label">MI CARPETA DE AULA</span>
+          <p id="carpeta-status-text" style="font-size:0.9375rem;color:var(--on-surface-variant);margin-top:var(--space-xs);">
+            Guarde las fichas didácticas que usará en su lección para exportarlas como guía de clase.
+          </p>
+        </div>
+        <div class="tag-row">
+          <button type="button" class="btn btn-primary btn-compact" id="export-carpeta-btn" onclick="exportCarpeta()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            Exportar guía (.txt)
+          </button>
+          <button type="button" class="btn btn-secondary btn-compact" id="clear-carpeta-btn" onclick="clearCarpeta(this)">
+            Vaciar carpeta
+          </button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="fichas-grid"></div>
+    </section>
+
+    <!-- 8. Fuentes Documentales -->
+    <footer class="sources-footer">
+      <p class="mono-label" style="margin-bottom:var(--space-xs);">Fuentes recopiladas en el acervo DREA</p>
+      <p>
+        Información sistematizada a partir de los documentos locales de la Dirección Regional de Educación de Alajuela: Memoria de Cultura Local del Cantón de Atenas y reseña de Escuela Fátima; Historia de la Escuela Ascensión Esquivel Ibarra, La Guácima, Turrúcares, Escuela Raúl Rojas, Escuela Urbano Oviedo, Elecciones Estudiantiles ENSR y receta tradicional de picadillo de papaya verde (Alajuela Centro); Escuela Primo Vargas Valverde, Costumbres de Orotina, Uvita, La Libertad, Escuela Hacienda Vieja, Parcelas IDA Salinas y Tradiciones Deportivas (Orotina); Escuela Eulogia Ruiz Ruiz, Escuela María Teresa Obregón, Escuela Puente de Piedra, Escuela Santa Gertrudis, Escuela Simón Bolívar y Colegio Nocturno de Grecia (Grecia); Memoria Cultural de Poás; y Tradiciones de Maderal, Historia de Labrador y Desmonte (San Mateo).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: Grounded strictly in the DREA source excerpts
+    // =========================================================================
+    var AXES = [
+      { id: `raices`, label: `Raíces históricas y patrimonio`, short: `Raíces e historia`, color: `var(--data-1)`, icon: `landmark` },
+      { id: `tradiciones`, label: `Tradiciones y fe`, short: `Tradiciones y fe`, color: `var(--data-2)`, icon: `sparkles` },
+      { id: `gastronomia`, label: `Gastronomía`, short: `Gastronomía`, color: `var(--data-3)`, icon: `utensils` },
+      { id: `arte_deporte`, label: `Expresiones artísticas y deportivas`, short: `Arte y deporte`, color: `var(--data-4)`, icon: `trophy` }
+    ];
+
+    var CANTONS = [`Alajuela Centro`, `Orotina`, `Grecia`, `Atenas`, `Poás`, `San Mateo`];
+
+    var MANGUITO_CANTON_MESSAGES = {
+      todos: `¡Pura vida, comunidad educativa! Soy Manguito y vengo con mi camisa rojinegra y mi balón para recorrer seis cantones de Alajuela. Elijan un territorio en el mapa o filtren por eje temático para descubrir sus aportes y fichas de aula.`,
+      'Alajuela Centro': `¡Llegamos a Alajuela Centro! Aquí conviven joyas arquitectónicas como la Escuela Ascensión Esquivel Ibarra (1928–1934), la huella del tren en Ciruelas y San Rafael, la historia tuerca de La Guácima y nuestras tradiciones cívicas estudiantiles.`,
+      Orotina: `¡Qué calorcito más sabroso el de Orotina, la «Ciudad de las Frutas»! Desde las tertulias en la «Media Luna» del Parque Central hasta la Feria Nacional de las Frutas y las mejengas de fútbol en sus cinco distritos, aquí sobra alegría.`,
+      Grecia: `En Grecia nos reciben el aroma del café sembrado desde 1826, los boyeros con sus carretas típicas, los trapiches de dulce y la legendaria historia del Puente de Piedra junto al río Poró.`,
+      Atenas: `¡Bienvenidos a Atenas, cantón desde el 7 de agosto de 1868! Aquí recordamos la antigua Estación N.° 19, el puente ferroviario sobre el río Grande, la fe de Los Ángeles tras el incendio de 1948 y el empuje vecinal de la Escuela Fátima.`,
+      Poás: `Subimos al aire fresco de Poás: tierra de fresas del volcán, café de altura, quesos artesanales y grupos folclóricos como La Guaria Dorada y CECUC que mantienen vivas nuestras danzas.`,
+      'San Mateo': `En San Mateo escuchamos la historia de familias pioneras como don Camilo Acuña en Labrador (antes Los Quinas), el orgullo de Maderal con sus trajes típicos y la memoria comunitaria de Desmonte.`
+    };
+
+    var MANGUITO_AUDIENCE_TIPS = {
+      todos: `Sugerencia de Manguito: combine el mapa cantonal con los filtros de eje para comparar cómo cambia la identidad entre el Valle Central y el Pacífico Central.`,
+      Primaria: `Enfoque Primaria: aproveche las leyendas (Puente de Piedra), recetas ilustradas (picadillo de papaya, chorreadas) y juegos tradicionales o de atletismo (Kits Atletis).`,
+      Secundaria: `Enfoque Secundaria: analice transformaciones socioeconómicas (del café y ferrocarril al desarrollo metropolitano en La Guácima), ciudadanía estudiantil y memoria de 1948 en Atenas.`,
+      Docente: `Enfoque Docente: use el botón «Guardar» en las fichas didácticas para armar su carpeta de clase y exportarla en texto plano.`
+    };
+
+    var RESOURCES = [
+      {
+        id: `res-alj-ascension`,
+        canton: `Alajuela Centro`,
+        school: `Escuela Ascensión Esquivel Ibarra`,
+        axis: `raices`,
+        level: `Primaria`,
+        title: `Patrimonio arquitectónico escolar (1928–1934)`,
+        summary: `Ubicada en avenida 5 y calle 5 al costado sur de la plaza Acosta, su construcción inició en diciembre de 1928 bajo la administración de Cleto González Víquez con diseño de José María Barrantes.`,
+        facts: [
+          `Obra contratada por ₡148 000; retomada en mayo de 1932 y concluida en marzo de 1934 (fachada fechada en 1933).`,
+          `Resguarda valiosa memoria documental bajo la dirección de Flory León Rodríguez, Vera Violeta Ugalde Bolaños y la gestión de Eduardo Umaña Fernández.`
+        ],
+        fichaId: `ficha-1`
+      },
+      {
+        id: `res-alj-guacima`,
+        canton: `Alajuela Centro`,
+        school: `Comunidad de La Guácima, Ciruelas y San Rafael`,
+        axis: `raices`,
+        level: `Secundaria`,
+        title: `De fincas rurales al motor y la huella del tren`,
+        summary: `Circuito 04 de la DREA que documenta el tránsito de antiguas fincas agrícolas a un polo de entretenimiento y automovilismo internacional, junto al recuerdo del Ferrocarril al Pacífico.`,
+        facts: [
+          `Ciruelas y San Rafael conservan la memoria del trencito que transportaba café, mercancías y personas.`,
+          `La Guácima mantiene vigente su herencia tuerca con pistas para pruebas de vehículos, ferias y festivales masivos.`
+        ],
+        fichaId: `ficha-2`
+      },
+      {
+        id: `res-alj-ensr`,
+        canton: `Alajuela Centro`,
+        school: `Comunidad Educativa ENSR`,
+        axis: `arte_deporte`,
+        level: `Secundaria`,
+        title: `Elecciones Estudiantiles MEP y ciudadanía activa`,
+        summary: `Ejercicio cívico anual que fortalece la participación estudiantil, el diálogo para construir acuerdos y el sentido de pertenencia democrática en la institución.`,
+        facts: [
+          `Fomenta valores de responsabilidad, transparencia, inclusión, tolerancia y compromiso colectivo.`,
+          `Prepara a las personas estudiantes para una ciudadanía crítica y democrática.`
+        ],
+        fichaId: `ficha-3`
+      },
+      {
+        id: `res-alj-turrucares`,
+        canton: `Alajuela Centro`,
+        school: `Comunidad de Turrúcares y Esc. Urbano Oviedo`,
+        axis: `gastronomia`,
+        level: `Primaria`,
+        title: `Mesa campesina alajuelense y café chorreado`,
+        summary: `Hogares y fincas rurales que heredaron recetas tradicionales ligadas a las jornadas de café, cañales y huertas familiares.`,
+        facts: [
+          `Platos emblemáticos: tamales, chorreadas, tortillas palmeadas, olla de carne, picadillos, rosquillas, arroz con pollo y café chorreado.`,
+          `Las labores agrícolas transmitieron esfuerzo, responsabilidad y ayuda mutua.`
+        ],
+        fichaId: `ficha-4`
+      },
+      {
+        id: `res-alj-raulrojas`,
+        canton: `Alajuela Centro`,
+        school: `Escuela Raúl Rojas / El Poró y Receta Local`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        title: `Turnos comunales, historia escolar y picadillo de papaya`,
+        summary: `Fundada en 1989 como anexo de la Escuela Simón Bolívar con los docentes Freddy Salicetty y Lilliana Vargas, combina vida escolar con devoción a San Juan Evangelista y cocina comunal.`,
+        facts: [
+          `Incluye rezo del Santo Rosario en octubre, posadas navideñas, turnos, bingos y presentaciones artísticas estudiantiles.`,
+          `Integra recetas de turno y hogar como el picadillo de papaya verde con res, achiote y culantro en gallos.`
+        ],
+        fichaId: `ficha-4`
+      },
+      {
+        id: `res-oro-primo`,
+        canton: `Orotina`,
+        school: `Escuela Primo Vargas Valverde`,
+        axis: `gastronomia`,
+        level: `Primaria`,
+        title: `«Ciudad de las Frutas» y Feria Nacional de las Frutas`,
+        summary: `Orotina destaca en el Pacífico Central por su clima cálido, suelos fértiles y producción de mangos, sandías y melones celebrados en su feria nacional.`,
+        facts: [
+          `Reúne a productores, artesanos y visitantes con exposiciones agrícolas, desfiles y productos derivados de frutas.`,
+          `Los saberes culinarios y ventas de carretera dinamizan la cultura diaria del cantón.`
+        ],
+        fichaId: `ficha-5`
+      },
+      {
+        id: `res-oro-pueblo`,
+        canton: `Orotina`,
+        school: `Pueblo de Orotina y Uvita de Orotina`,
+        axis: `tradiciones`,
+        level: `Secundaria`,
+        title: `La «Media Luna», la «Pasada» y fiestas de Uvita`,
+        summary: `Vida pública centrada en el Parque Central, la devoción católica en torno al ferrocarril y las celebraciones patronales de San Juan Pablo II en Uvita.`,
+        facts: [
+          `En la «Media Luna» del parque los vecinos comparten anécdotas, amistad y tertulia cotidiana.`,
+          `En la «Pasada» del Sagrado Corazón de Jesús la imagen recorre las vías del tren en un vehículo adaptado; en Uvita destacan Semana Santa, turnos, yoltamal, arroz con leche y ceviche.`
+        ],
+        fichaId: `ficha-6`
+      },
+      {
+        id: `res-oro-deporte`,
+        canton: `Orotina`,
+        school: `Distritos de Orotina, Mastate, Hacienda Vieja, Coyolar y La Ceiba`,
+        axis: `arte_deporte`,
+        level: `Primaria`,
+        title: `Fútbol en plazas comunales y Kits Atletis escolares`,
+        summary: `El deporte funciona como espacio de encuentro familiar en plazas de comunidades como Santa Rita y Limonal, el Estadio Municipal y los torneos estudiantiles.`,
+        facts: [
+          `Campeonatos de barrios y torneos escolares fortalecen la identidad en los cinco distritos.`,
+          `En escuelas se impulsan atletismo, campo traviesa y Kits Atletis para desarrollar disciplina y superación.`
+        ],
+        fichaId: `ficha-7`
+      },
+      {
+        id: `res-oro-salinas`,
+        canton: `Orotina`,
+        school: `Esc. Hacienda Vieja, Parcelas IDA Salinas y La Libertad`,
+        axis: `raices`,
+        level: `Primaria`,
+        title: `Esfuerzo vecinal, vida agrícola y saludo escolar`,
+        summary: `Comunidades rurales como Trinidad Vieja y La Libertad que levantaron sus escuelas mediante cooperación vecinal y conservan normas cotidianas de respeto.`,
+        facts: [
+          `En La Libertad las personas estudiantes se ponen de pie para saludar al personal docente o administrativo.`,
+          `En Parcelas IDA Salinas la escuela promueve actos cívicos, rezos del Niño, bailes, juegos tradicionales y tortillas palmeadas.`
+        ],
+        fichaId: `ficha-6`
+      },
+      {
+        id: `res-gre-eulogia`,
+        canton: `Grecia`,
+        school: `Escuela Eulogia Ruiz Ruiz (Tacares y Puente de Piedra)`,
+        axis: `raices`,
+        level: `Secundaria`,
+        title: `Cultura cafetalera desde 1826, boyeros y trapiches`,
+        summary: `Memoria Cultural Local 2026 del Circuito 06 (CREI) que sistematiza once pilares de la identidad griegueña alrededor del café, la caña, la mujer rural y las carretas típicas.`,
+        facts: [
+          `Primeras siembras de café hacia 1826 cerca de los ríos Rosales, Poró y Pilas.`,
+          `Los trapiches producen tapa de dulce, sobados y melcochas junto a peonadas de solidaridad vecinal.`
+        ],
+        fichaId: `ficha-8`
+      },
+      {
+        id: `res-gre-mteresa`,
+        canton: `Grecia`,
+        school: `Esc. María Teresa Obregón y Esc. Puente de Piedra`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        title: `Leyenda del Puente de Piedra y patrimonio del río Poró`,
+        summary: `En Rincón de Salas y Puente de Piedra, la escuela y la iglesia han forjado la identidad local mediante la tradición oral, los valores cívicos y el cuidado ambiental.`,
+        facts: [
+          `Preservación de la Leyenda del Puente de Piedra y del entorno histórico-natural del río Poró.`,
+          `La Escuela de Puente de Piedra ha sido sede histórica de actividades cívicas, deportivas y ambientales.`
+        ],
+        fichaId: `ficha-9`
+      },
+      {
+        id: `res-gre-gertrudis`,
+        canton: `Grecia`,
+        school: `Escuela Santa Gertrudis`,
+        axis: `arte_deporte`,
+        level: `Primaria`,
+        title: `Asociación Folklórica y Cultural Trapiche`,
+        summary: `Rescate de la música, el vestuario y la danza folclórica campesina mediante la participación conjunta de niñez, juventud y familias griegueñas.`,
+        facts: [
+          `La agrupación local Trapiche impulsa el aprendizaje intergeneracional de bailes tradicionales costarricenses.`,
+          `Se complementa con actos cívicos, turnos, bingos y festivales comunales.`
+        ],
+        fichaId: `ficha-10`
+      },
+      {
+        id: `res-gre-nocturno`,
+        canton: `Grecia`,
+        school: `Colegio Nocturno de Grecia y Esc. Simón Bolívar`,
+        axis: `gastronomia`,
+        level: `Secundaria`,
+        title: `Cocina de turno de Nuestra Señora de las Mercedes`,
+        summary: `Las fiestas patronales griegueñas reúnen a familias y visitantes en un ambiente de fe donde destaca la cocina tradicional de turno y la amplia red educativa del cantón.`,
+        facts: [
+          `Platillos emblemáticos de turno: sopa de mondongo, estofado, tamales, lomo y picadillos.`,
+          `Grecia integra educación desde preescolar hasta universidades públicas y técnicas en el área de influencia del Volcán Poás.`
+        ],
+        fichaId: `ficha-8`
+      },
+      {
+        id: `res-ate-memoria`,
+        canton: `Atenas`,
+        school: `Centros Educativos de Atenas y Los Ángeles`,
+        axis: `raices`,
+        level: `Secundaria`,
+        title: `Cantonato de 1868, Estación N.° 19 e Incendio de 1948`,
+        summary: `Fundado el 7 de agosto de 1868, Atenas resguarda hitos ferroviarios como el puente de Río Grande y la Antigua Estación N.° 19 (1900–1950), además de la memoria de Los Ángeles.`,
+        facts: [
+          `La primera ermita de madera de Los Ángeles fue destruida por un incendio durante la Guerra Civil de 1948; la comunidad ha levantado cuatro templos.`,
+          `Destaca también la Escuela Fátima (El Cajón de Atenas, Mercedes), fundada en 1996 con apoyo vecinal y de Fabio Benavides Vargas.`
+        ],
+        fichaId: `ficha-11`
+      },
+      {
+        id: `res-ate-tradiciones`,
+        canton: `Atenas`,
+        school: `Comunidad de Atenas`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        title: `Fiestas de San Rafael Arcángel y sabores atenienses`,
+        summary: `Identidad basada en trabajo agrícola (café, caña, cítricos, ganadería), solidaridad vecinal y celebraciones patronales en honor a San Rafael Arcángel.`,
+        facts: [
+          `Gastronomía tradicional: cajetas artesanales, dulces de tapa de dulce, rosquillas, tamales, chorreadas y café de la zona.`,
+          `La educación cumple un papel clave para transmitir este legado entre generaciones.`
+        ],
+        fichaId: `ficha-11`
+      },
+      {
+        id: `res-poa-folclor`,
+        canton: `Poás`,
+        school: `Comunidad de Poás (Centro Diurno y CECUC)`,
+        axis: `arte_deporte`,
+        level: `Primaria`,
+        title: `Baile folclórico La Guaria Dorada y CECUC`,
+        summary: `Agrupaciones artísticas y cápsulas culturales municipales que difunden la historia agraria del dulce y la ganadería junto a la danza folclórica costarricense.`,
+        facts: [
+          `Grupo de Baile Folclórico La Guaria Dorada: protagonizado por personas adultas mayores del Centro Diurno de Poás.`,
+          `CECUC participa en festivales locales como el Festival Folclórico Recorriendo las 7 Provincias.`
+        ],
+        fichaId: `ficha-10`
+      },
+      {
+        id: `res-poa-gastro`,
+        canton: `Poás`,
+        school: `Productores y hogares de las faldas del Volcán Poás`,
+        axis: `gastronomia`,
+        level: `Primaria`,
+        title: `Fresas del Volcán Poás, café de altura y lácteos`,
+        summary: `La gastronomía de montaña aprovecha el clima fresco con sopas espesas, picadillos de raíz, quesos artesanales y cultivos famosos por su dulzura.`,
+        facts: [
+          `Productos insignia: fresas del Volcán Poás (frescas, con crema o en repostería), café de altura y quesos artesanales.`,
+          `Platos diarios: picadillos de papa, arracache o chayote, tortillas palmeadas, chorreadas con natilla y olla de carne.`
+        ],
+        fichaId: `ficha-5`
+      },
+      {
+        id: `res-sma-maderal`,
+        canton: `San Mateo`,
+        school: `Comunidades de Maderal, Labrador y Desmonte`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        title: `Pioneros de Labrador, trajes típicos de Maderal y Desmonte`,
+        summary: `Comunidades rurales unidas por la convivencia familiar, el respeto ambiental y la memoria de familias fundadoras provenientes incluso de Balsa de Atenas.`,
+        facts: [
+          `Labrador (antes Los Quinas) creció desde el asentamiento de familias pioneras como don Camilo Acuña y los suyos.`,
+          `En Maderal destacan las celebraciones religiosas, preparación de tamales y actos culturales con trajes tradicionales costarricenses.`
+        ],
+        fichaId: `ficha-12`
+      }
+    ];
+
+    var FICHAS = [
+      {
+        id: `ficha-1`,
+        title: `Lectura de fachadas históricas: Escuela Ascensión Esquivel Ibarra`,
+        canton: `Alajuela Centro`,
+        axis: `raices`,
+        level: `Primaria`,
+        subject: `Estudios Sociales · Español`,
+        objective: `Reconocer los edificios escolares centenarios como patrimonio vivo de la comunidad y fuentes materiales de la historia local.`,
+        activity: `En grupos de 15 minutos, las personas estudiantes comparan la fecha de inicio (1928) y conclusión (1934) de la escuela frente al año 1933 en su fachada, y redactan una ficha descriptiva sobre el diseño de José María Barrantes.`,
+        manguitoPrompt: `¿Qué edificio de tu distrito guarda una fecha grabada en su fachada y qué historia contaría si hablara?`
+      },
+      {
+        id: `ficha-2`,
+        title: `Del trencito del café al motor contemporáneo`,
+        canton: `Alajuela Centro`,
+        axis: `raices`,
+        level: `Secundaria`,
+        subject: `Estudios Sociales · Educación Cívica`,
+        objective: `Analizar la transformación socioeconómica entre el paisaje rural ferroviario (Ciruelas–San Rafael) y los polos metropolitanos actuales (La Guácima).`,
+        activity: `Debate de 25 minutos en línea de tiempo: el estudiantado traza en parejas los cambios de uso del suelo desde las fincas y el Ferrocarril al Pacífico hasta las ferias y pistas actuales de La Guácima.`,
+        manguitoPrompt: `¿Cómo conviven la memoria del tren y las actividades modernas en los barrios de nuestro cantón?`
+      },
+      {
+        id: `ficha-3`,
+        title: `Democracia en pequeño: simulacro de Elecciones Estudiantiles`,
+        canton: `Alajuela Centro`,
+        axis: `arte_deporte`,
+        level: `Secundaria`,
+        subject: `Educación Cívica`,
+        objective: `Practicar los principios de transparencia, inclusión, diálogo y tolerancia propios de los procesos electorales estudiantiles del MEP.`,
+        activity: `Mini-asamblea de 20 minutos donde dos equipos proponen una mejora cultural para su centro educativo y la clase practica escucha activa y votación transparente.`,
+        manguitoPrompt: `¿Por qué el diálogo vale tanto como el voto para construir acuerdos en nuestro colegio?`
+      },
+      {
+        id: `ficha-4`,
+        title: `Texto instructivo vivo: el picadillo de papaya verde`,
+        canton: `Alajuela Centro`,
+        axis: `gastronomia`,
+        level: `Primaria`,
+        subject: `Español · Ciencias / Hogar`,
+        objective: `Identificar la estructura de la receta tradicional (ingredientes, orden temporal y vocabulario regional) como vehículo de memoria familiar.`,
+        activity: `Actividad de 20 minutos: ordenar las cuatro etapas del picadillo de papaya verde (sofrito en manteca, res cocida, achiote con papaya y culantro en gallos) e ilustrar un recetario familiar.`,
+        manguitoPrompt: `¿Qué receta de turno o de la casa de tus abuelos merece quedar escrita en nuestro recetario del aula?`
+      },
+      {
+        id: `ficha-5`,
+        title: `Mapa de cosechas: frutas del Pacífico vs. montaña volcánica`,
+        canton: `Orotina`,
+        axis: `gastronomia`,
+        level: `Primaria`,
+        subject: `Ciencias · Estudios Sociales`,
+        objective: `Relacionar el clima y relieve de Alajuela con la diversidad agrícola entre Orotina («Ciudad de las Frutas») y las faldas del Volcán Poás.`,
+        activity: `Cuadro comparativo de 20 minutos: clasificar mangos, sandías y melones de Orotina frente a fresas, café de altura y lácteos de Poás, explicando cómo influye la altitud.`,
+        manguitoPrompt: `¿Por qué un mango orotinense y una fresa de Poás necesitan climas tan distintos dentro de la misma provincia?`
+      },
+      {
+        id: `ficha-6`,
+        title: `Espacios de encuentro: de la «Media Luna» al saludo escolar`,
+        canton: `Orotina`,
+        axis: `tradiciones`,
+        level: `Secundaria`,
+        subject: `Educación Cívica · Estudios Sociales`,
+        objective: `Valorar los espacios públicos (parques, plazas, vías férreas y aulas rurales) como escenarios de cohesión comunitaria e identidad.`,
+        activity: `Entrevista breve o crónica de 25 minutos sobre un punto de encuentro del barrio (como la «Media Luna» del Parque de Orotina o la tradición de la «Pasada») y los gestos cotidianos de respeto como en La Libertad.`,
+        manguitoPrompt: `¿Cuál es la «Media Luna» de tu comunidad donde las familias conversan y mantienen viva la amistad vecinal?`
+      },
+      {
+        id: `ficha-7`,
+        title: `Juego limpio y comunidad: fútbol distrital y Kits Atletis`,
+        canton: `Orotina`,
+        axis: `arte_deporte`,
+        level: `Primaria`,
+        subject: `Educación Física · Valores`,
+        objective: `Fortalecer el trabajo en equipo, la resistencia y la convivencia interdistrital a partir de la tradición deportiva de Orotina.`,
+        activity: `Circuito lúdico de 25 minutos inspirado en Kits Atletis (relevos de velocidad y salto) cerrado con un diálogo sobre el valor de las plazas de deportes en Santa Rita, Limonal y los cinco distritos.`,
+        manguitoPrompt: `¡Pónganse los tacos! ¿Qué valores aprendemos en la plaza de deportes que también sirven dentro del aula?`
+      },
+      {
+        id: `ficha-8`,
+        title: `Análisis del Cuadro de Sistematización CREI (1826–2026)`,
+        canton: `Grecia`,
+        axis: `raices`,
+        level: `Secundaria`,
+        subject: `Estudios Sociales · Español`,
+        objective: `Comprender la interdependencia entre economía agraria (café desde 1826 y trapiches), trabajo femenino rural y solidaridad comunitaria (peonadas).`,
+        activity: `Lectura guiada de 25 minutos del cuadro de la Escuela Eulogia Ruiz Ruiz: cada subgrupo elige dos elementos culturales (ej. boyeros y mujer rural) y explica su vigencia actual en Tacares o Puente de Piedra.`,
+        manguitoPrompt: `Si tuvieras que agregar una fila nueva al cuadro de sistematización para representar a la juventud de hoy, ¿cuál sería?`
+      },
+      {
+        id: `ficha-9`,
+        title: `Tradición oral y ambiente: Leyenda del Puente de Piedra y río Poró`,
+        canton: `Grecia`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        subject: `Español · Ciencias`,
+        objective: `Vincular los relatos orales tradicionales con la protección del patrimonio natural de los ríos locales.`,
+        activity: `Círculo de lectura de 20 minutos sobre la Leyenda del Puente de Piedra, seguido de un compromiso gráfico para cuidar las nacientes y cauces como el río Poró.`,
+        manguitoPrompt: `¿Qué leyenda o historia antigua de tu pueblo protege también un río, un puente o una montaña?`
+      },
+      {
+        id: `ficha-10`,
+        title: `Puentes entre generaciones: Trapiche, La Guaria Dorada y CECUC`,
+        canton: `Poás`,
+        axis: `arte_deporte`,
+        level: `Primaria`,
+        subject: `Educación Musical · Artes Plásticas`,
+        objective: `Apreciar la danza folclórica como herencia viva transmitida entre personas adultas mayores, jóvenes y niñez.`,
+        activity: `Taller expresivo de 25 minutos: escuchar música folclórica tradicional, diseñar un boceto de vestuario típico y reflexionar sobre el aporte de agrupaciones como Trapiche (Grecia) y La Guaria Dorada (Poás).`,
+        manguitoPrompt: `¿Qué paso de baile o canción tradicional podríamos aprender de las personas mayores de nuestra comunidad?`
+      },
+      {
+        id: `ficha-11`,
+        title: `Memoria resiliente en Atenas: vías férreas, 1948 y Escuela Fátima`,
+        canton: `Atenas`,
+        axis: `raices`,
+        level: `Secundaria`,
+        subject: `Estudios Sociales`,
+        objective: `Interpretar cómo la fe comunitaria, la infraestructura ferroviaria (Estación N.° 19) y la organización vecinal (1996) superan crisis históricas como el incendio de 1948.`,
+        activity: `Análisis de caso de 30 minutos en tres estaciones: 1) Puente ferroviario y Estación N.° 19, 2) Incendio de la primera ermita de Los Ángeles en 1948, 3) Gestión vecinal que fundó la Escuela Fátima en 1996.`,
+        manguitoPrompt: `¿Qué nos enseña la reconstrucción de cuatro templos en Los Ángeles y la fundación vecinal de la Escuela Fátima sobre la fuerza de una comunidad?`
+      },
+      {
+        id: `ficha-12`,
+        title: `Árbol de familias pioneras y orgullo en Maderal y Labrador`,
+        canton: `San Mateo`,
+        axis: `tradiciones`,
+        level: `Primaria`,
+        subject: `Estudios Sociales · Cívica`,
+        objective: `Reconocer los desplazamientos internos y el esfuerzo de las familias fundadoras en la creación de comunidades rurales solidarias.`,
+        activity: `Actividad de 20 minutos: a partir de la historia de don Camilo Acuña llegando desde Balsa de Atenas hacia Los Quinas (hoy Labrador), cada estudiante entrevista en casa sobre el origen de su propia familia o barrio.`,
+        manguitoPrompt: `¿De qué otro pueblo o cantón llegaron las familias que ayudaron a construir tu comunidad?`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    var state = {
+      selectedCanton: `todos`,
+      selectedAxis: `todos`,
+      selectedLevel: `todos`,
+      audience: `todos`,
+      searchQuery: ``,
+      savedOnly: false,
+      savedFichas: [],
+      exploredCantons: [`Alajuela Centro`]
+    };
+
+    // =========================================================================
+    // PERSISTENCE VIA notebookAppApi
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            savedFichas: state.savedFichas,
+            exploredCantons: state.exploredCantons
+          });
+        } catch (err) {
+          // Graceful fallback inside standalone preview
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var loaded = await window.notebookAppApi.getAppState();
+          if (loaded) {
+            if (Array.isArray(loaded.savedFichas)) {
+              state.savedFichas = loaded.savedFichas;
+            }
+            if (Array.isArray(loaded.exploredCantons) && loaded.exploredCantons.length > 0) {
+              state.exploredCantons = loaded.exploredCantons;
+            }
+          }
+        } catch (err) {
+          // Ignore if no prior state
+        }
+      }
+    }
+
+    // =========================================================================
+    // HOISTED INTERACTION HANDLERS
+    // =========================================================================
+    function selectCanton(canton) {
+      state.selectedCanton = canton;
+      if (canton !== `todos` && state.exploredCantons.indexOf(canton) === -1) {
+        state.exploredCantons.push(canton);
+        persistState();
+      }
+      renderAll();
+    }
+
+    function selectAxis(axis) {
+      state.selectedAxis = axis;
+      renderAll();
+    }
+
+    function setAudience(audience) {
+      state.audience = audience;
+      if (audience === `Primaria` || audience === `Secundaria` || audience === `Docente`) {
+        state.selectedLevel = audience;
+        var levelSelect = document.getElementById(`level-select`);
+        if (levelSelect) levelSelect.value = audience;
+      } else {
+        state.selectedLevel = `todos`;
+        var levelSelectAll = document.getElementById(`level-select`);
+        if (levelSelectAll) levelSelectAll.value = `todos`;
+      }
+      renderAll();
+    }
+
+    function onSearchInput(val) {
+      state.searchQuery = String(val || ``).trim().toLowerCase();
+      renderFilteredViews();
+    }
+
+    function onLevelChange(val) {
+      state.selectedLevel = val || `todos`;
+      renderFilteredViews();
+    }
+
+    function resetAllFilters() {
+      state.selectedCanton = `todos`;
+      state.selectedAxis = `todos`;
+      state.selectedLevel = `todos`;
+      state.audience = `todos`;
+      state.searchQuery = ``;
+      state.savedOnly = false;
+      var searchInput = document.getElementById(`search-input`);
+      if (searchInput) searchInput.value = ``;
+      var levelSelect = document.getElementById(`level-select`);
+      if (levelSelect) levelSelect.value = `todos`;
+      renderAll();
+    }
+
+    function handleMapKey(evt, canton) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectCanton(canton);
+      }
+    }
+
+    function jumpToFicha(fichaId) {
+      var target = document.getElementById(`card-` + fichaId);
+      if (!target) {
+        state.savedOnly = false;
+        state.selectedLevel = `todos`;
+        state.selectedCanton = `todos`;
+        state.selectedAxis = `todos`;
+        var levelSelect = document.getElementById(`level-select`);
+        if (levelSelect) levelSelect.value = `todos`;
+        renderAll();
+        target = document.getElementById(`card-` + fichaId);
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        target.focus({ preventScroll: true });
+      }
+    }
+
+    function toggleSaveFicha(fichaId) {
+      var idx = state.savedFichas.indexOf(fichaId);
+      if (idx === -1) {
+        state.savedFichas.push(fichaId);
+      } else {
+        state.savedFichas.splice(idx, 1);
+      }
+      persistState();
+      renderAll();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      renderFilteredViews();
+      updateSavedUi();
+    }
+
+    function clearCarpeta(btn) {
+      if (!btn) return;
+      if (state.savedFichas.length === 0) {
+        var status = document.getElementById(`carpeta-status-text`);
+        if (status) status.textContent = `Su carpeta ya está vacía. Guarde fichas con el botón «Guardar en carpeta».`;
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar vaciado`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Vaciar carpeta`;
+      state.savedFichas = [];
+      state.savedOnly = false;
+      persistState();
+      renderAll();
+    }
+
+    function exportCarpeta() {
+      var list = FICHAS.filter(function(f) { return state.savedFichas.indexOf(f.id) !== -1; });
+      if (list.length === 0) {
+        list = getFilteredFichas();
+      }
+      var lines = [
+        `GUÍA DE AULA · MEMORIA CULTURAL DREA (ALAJUELA)`,
+        `====================================================`,
+        `Fichas incluidas: ` + list.length,
+        ``
+      ];
+      list.forEach(function(f, idx) {
+        lines.push((idx + 1) + `. ` + f.title + ` [` + f.canton + ` · ` + f.level + `]`);
+        lines.push(`   Asignatura: ` + f.subject);
+        lines.push(`   Propósito: ` + f.objective);
+        lines.push(`   Actividad en el aula: ` + f.activity);
+        lines.push(`   Pregunta de Manguito: ` + f.manguitoPrompt);
+        lines.push(``);
+      });
+      var textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `guia_memoria_cultural_drea.txt`
+        });
+      } else {
+        var blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement(`a`);
+        a.href = url;
+        a.download = `guia_memoria_cultural_drea.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      var status = document.getElementById(`carpeta-status-text`);
+      if (status) {
+        status.textContent = `Guía descargada con ` + list.length + ` ficha(s) didáctica(s).`;
+      }
+    }
+
+    // =========================================================================
+    // FILTERING HELPERS
+    // =========================================================================
+    function getAxisMeta(axisId) {
+      for (var i = 0; i < AXES.length; i++) {
+        if (AXES[i].id === axisId) return AXES[i];
+      }
+      return AXES[0];
+    }
+
+    function matchesSearch(text) {
+      if (!state.searchQuery) return true;
+      return text.toLowerCase().indexOf(state.searchQuery) !== -1;
+    }
+
+    function getFilteredResources() {
+      return RESOURCES.filter(function(r) {
+        if (state.selectedCanton !== `todos` && r.canton !== state.selectedCanton) return false;
+        if (state.selectedAxis !== `todos` && r.axis !== state.selectedAxis) return false;
+        if (state.selectedLevel === `Primaria` && r.level !== `Primaria`) return false;
+        if (state.selectedLevel === `Secundaria` && r.level !== `Secundaria`) return false;
+        var blob = [r.canton, r.school, r.title, r.summary, r.facts.join(` `)].join(` `);
+        return matchesSearch(blob);
+      });
+    }
+
+    function getFilteredFichas() {
+      return FICHAS.filter(function(f) {
+        if (state.savedOnly && state.savedFichas.indexOf(f.id) === -1) return false;
+        if (state.selectedCanton !== `todos` && f.canton !== state.selectedCanton) return false;
+        if (state.selectedAxis !== `todos` && f.axis !== state.selectedAxis) return false;
+        if (state.selectedLevel === `Primaria` && f.level !== `Primaria`) return false;
+        if (state.selectedLevel === `Secundaria` && f.level !== `Secundaria`) return false;
+        var blob = [f.canton, f.title, f.subject, f.objective, f.activity, f.manguitoPrompt].join(` `);
+        return matchesSearch(blob);
+      });
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderFilterPills() {
+      var cantonBox = document.getElementById(`canton-filter-pills`);
+      if (cantonBox) {
+        var html = `<button type="button" class="pill-btn ` + (state.selectedCanton === `todos` ? `is-active` : ``) + `" onclick="selectCanton('todos')">Todos (6)</button>`;
+        CANTONS.forEach(function(c) {
+          var activeCls = state.selectedCanton === c ? `is-active` : ``;
+          html += `<button type="button" class="pill-btn ` + activeCls + `" onclick="selectCanton('` + c + `')">` + c + `</button>`;
+        });
+        cantonBox.innerHTML = html;
+      }
+
+      var axisBox = document.getElementById(`axis-filter-pills`);
+      if (axisBox) {
+        var aHtml = `<button type="button" class="pill-btn ` + (state.selectedAxis === `todos` ? `is-active-warm` : ``) + `" onclick="selectAxis('todos')">Todos los ejes</button>`;
+        AXES.forEach(function(a) {
+          var activeCls = state.selectedAxis === a.id ? `is-active-warm` : ``;
+          aHtml += `<button type="button" class="pill-btn ` + activeCls + `" onclick="selectAxis('` + a.id + `')">` + a.label + `</button>`;
+        });
+        axisBox.innerHTML = aHtml;
+      }
+    }
+
+    function renderManguitoAndStrip() {
+      var speechEl = document.getElementById(`manguito-speech`);
+      var ctxTagEl = document.getElementById(`manguito-context-tag`);
+      var audBadgeEl = document.getElementById(`manguito-audience-badge`);
+
+      var baseMsg = MANGUITO_CANTON_MESSAGES[state.selectedCanton] || MANGUITO_CANTON_MESSAGES.todos;
+      var tipMsg = MANGUITO_AUDIENCE_TIPS[state.audience] || ``;
+      if (speechEl) {
+        speechEl.textContent = baseMsg + ` ` + tipMsg;
+      }
+      if (ctxTagEl) {
+        ctxTagEl.textContent = state.selectedCanton === `todos` ? `BIENVENIDA REGIONAL` : `CANTÓN · ` + state.selectedCanton.toUpperCase();
+      }
+      if (audBadgeEl) {
+        audBadgeEl.textContent = state.audience === `todos` ? `COMUNIDAD` : state.audience.toUpperCase();
+      }
+
+      // Audience buttons
+      var audBtns = document.querySelectorAll(`.audience-switch .pill-btn`);
+      audBtns.forEach(function(btn) {
+        if (btn.dataset.audience === state.audience) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      // Canton strip cells
+      var stripCells = document.querySelectorAll(`#canton-strip-cells .canton-cell`);
+      stripCells.forEach(function(cell) {
+        var c = cell.dataset.canton;
+        cell.classList.remove(`is-active`, `is-explored`);
+        if (c === state.selectedCanton) {
+          cell.classList.add(`is-active`);
+        } else if (c !== `todos` && state.exploredCantons.indexOf(c) !== -1) {
+          cell.classList.add(`is-explored`);
+        }
+      });
+      var progLabel = document.getElementById(`canton-progress-label`);
+      if (progLabel) {
+        progLabel.textContent = `RECORRIDO REGIONAL · ` + state.exploredCantons.length + `/6 CANTONES`;
+      }
+
+      // SVG Map nodes highlight
+      var mapNodes = document.querySelectorAll(`.canton-node`);
+      mapNodes.forEach(function(node) {
+        var ring = node.querySelector(`.node-ring`);
+        var lbl = node.querySelector(`text`);
+        if (!ring) return;
+        var c = node.dataset.mapCanton;
+        if (state.selectedCanton === c) {
+          ring.setAttribute(`fill`, `var(--primary)`);
+          ring.setAttribute(`stroke`, `var(--on-primary-container)`);
+          if (lbl) lbl.setAttribute(`fill`, `var(--on-primary)`);
+        } else if (state.exploredCantons.indexOf(c) !== -1) {
+          ring.setAttribute(`fill`, `var(--primary-container)`);
+          ring.setAttribute(`stroke`, `var(--primary)`);
+          if (lbl) lbl.setAttribute(`fill`, `var(--on-primary-container)`);
+        } else {
+          ring.setAttribute(`fill`, `var(--surface-container-low)`);
+          ring.setAttribute(`stroke`, `var(--primary)`);
+          if (lbl) lbl.setAttribute(`fill`, `var(--on-surface)`);
+        }
+      });
+    }
+
+    function renderAxisChart() {
+      var container = document.getElementById(`axis-bars-container`);
+      var heading = document.getElementById(`chart-heading`);
+      if (!container) return;
+
+      var subset = state.selectedCanton === `todos`
+        ? RESOURCES
+        : RESOURCES.filter(function(r) { return r.canton === state.selectedCanton; });
+
+      if (heading) {
+        heading.textContent = state.selectedCanton === `todos`
+          ? `Distribución de aportes · Toda la región`
+          : `Distribución de aportes · ` + state.selectedCanton;
+      }
+
+      var total = subset.length || 1;
+      var html = ``;
+      AXES.forEach(function(axis) {
+        var count = subset.filter(function(r) { return r.axis === axis.id; }).length;
+        var pct = Math.round((count / total) * 100);
+        var isSelected = state.selectedAxis === axis.id;
+        html += `<div class="axis-bar-row">`;
+        html += `  <div class="axis-bar-meta">`;
+        html += `    <button type="button" class="pill-btn ` + (isSelected ? `is-active-warm` : ``) + `" style="min-height:44px;padding:var(--space-xs) var(--space-md);" onclick="selectAxis('` + (isSelected ? `todos` : axis.id) + `')">` + axis.short + `</button>`;
+        html += `    <span class="mono-label">` + count + ` aporte` + (count === 1 ? `` : `s`) + ` (` + pct + `%)</span>`;
+        html += `  </div>`;
+        html += `  <div class="axis-bar-track" aria-hidden="true">`;
+        html += `    <div class="axis-bar-fill" style="width:` + Math.max(pct, count > 0 ? 8 : 0) + `%;background:` + axis.color + `;"></div>`;
+        html += `  </div>`;
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderResourcesGrid() {
+      var grid = document.getElementById(`resources-grid`);
+      var countLabel = document.getElementById(`resources-count-label`);
+      var kpiVisible = document.getElementById(`kpi-visible-resources`);
+      if (!grid) return;
+
+      var items = getFilteredResources();
+      if (countLabel) {
+        countLabel.textContent = items.length + ` REGISTRO` + (items.length === 1 ? `` : `S`) + ` VISIBLE` + (items.length === 1 ? `` : `S`);
+      }
+      if (kpiVisible) {
+        kpiVisible.textContent = String(items.length);
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">
+          <h3>No hay aportes con esta combinación de filtros</h3>
+          <p>Pruebe ampliando el cantón, quitando el término de búsqueda o cambiando el eje temático.</p>
+          <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Restablecer filtros</button>
+        </div>`;
+        return;
+      }
+
+      var html = ``;
+      items.forEach(function(item) {
+        var axisMeta = getAxisMeta(item.axis);
+        var factsHtml = item.facts.map(function(f) { return `<li>` + f + `</li>`; }).join(``);
+        html += `<article class="card-wrapper">
+          <div class="resource-card">
+            <div>
+              <div class="tag-row" style="margin-bottom:var(--space-sm);">
+                <span class="tag tag-canton">` + item.canton + `</span>
+                <span class="tag tag-axis">` + axisMeta.short + `</span>
+                <span class="tag tag-school">` + item.level + `</span>
+              </div>
+              <p class="mono-label" style="margin-bottom:var(--space-xs);">` + item.school + `</p>
+              <h3>` + item.title + `</h3>
+              <p style="color:var(--on-surface-variant);">` + item.summary + `</p>
+              <ul class="fact-list">` + factsHtml + `</ul>
+            </div>
+            <div class="card-footer-actions">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="jumpToFicha('` + item.fichaId + `')">
+                <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+                Ir a ficha didáctica
+              </button>
+            </div>
+          </div>
+        </article>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderFichasGrid() {
+      var grid = document.getElementById(`fichas-grid`);
+      var kpiFichas = document.getElementById(`kpi-visible-fichas`);
+      if (!grid) return;
+
+      var items = getFilteredFichas();
+      if (kpiFichas) {
+        kpiFichas.textContent = String(items.length);
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">
+          <h3>` + (state.savedOnly ? `Aún no tiene fichas guardadas en Mi Carpeta` : `No hay fichas didácticas para este filtro`) + `</h3>
+          <p>` + (state.savedOnly ? `Explore las fichas disponibles y pulse «Guardar en carpeta» para reunir sus recursos de clase.` : `Restablezca los filtros para consultar las 12 fichas didácticas del acervo DREA.`) + `</p>
+          <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Ver todas las fichas</button>
+        </div>`;
+        return;
+      }
+
+      var html = ``;
+      items.forEach(function(ficha) {
+        var axisMeta = getAxisMeta(ficha.axis);
+        var isSaved = state.savedFichas.indexOf(ficha.id) !== -1;
+        html += `<article class="card-wrapper" id="card-` + ficha.id + `" tabindex="-1">
+          <div class="ficha-card ` + (isSaved ? `is-saved` : ``) + `">
+            <div>
+              <div class="tag-row" style="margin-bottom:var(--space-sm);">
+                <span class="tag tag-canton">` + ficha.canton + `</span>
+                <span class="tag tag-axis">` + axisMeta.short + `</span>
+                <span class="tag tag-school">` + ficha.level + `</span>
+              </div>
+              <p class="mono-label" style="margin-bottom:var(--space-xs);">` + ficha.subject + `</p>
+              <h3>` + ficha.title + `</h3>
+              <div class="ficha-inner-grid" style="margin-top:var(--space-sm);">
+                <div class="ficha-block">
+                  <span class="mono-label">Propósito</span>
+                  <p style="font-size:0.9rem;margin-top:var(--space-xs);">` + ficha.objective + `</p>
+                </div>
+                <div class="ficha-block">
+                  <span class="mono-label">Actividad breve en el aula</span>
+                  <p style="font-size:0.9rem;margin-top:var(--space-xs);">` + ficha.activity + `</p>
+                </div>
+              </div>
+              <div class="ficha-question" style="margin-top:var(--space-sm);">
+                <strong>Pregunta de Manguito:</strong> ` + ficha.manguitoPrompt + `
+              </div>
+            </div>
+            <div class="card-footer-actions">
+              <span class="mono-label">` + ficha.id.toUpperCase() + `</span>
+              <button type="button" class="btn ` + (isSaved ? `btn-primary` : `btn-secondary`) + ` btn-compact" onclick="toggleSaveFicha('` + ficha.id + `')">
+                <i data-lucide="` + (isSaved ? `check` : `bookmark`) + `" width="16" height="16" aria-hidden="true"></i>
+                ` + (isSaved ? `Guardada en carpeta` : `Guardar en carpeta`) + `
+              </button>
+            </div>
+          </div>
+        </article>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function updateSavedUi() {
+      var savedCount = state.savedFichas.length;
+      var kpiSavedCaption = document.getElementById(`kpi-saved-caption`);
+      var savedCountBtn = document.getElementById(`saved-count-btn`);
+      var toggleSavedBtn = document.getElementById(`toggle-saved-btn`);
+      var carpetaText = document.getElementById(`carpeta-status-text`);
+      var clearBtn = document.getElementById(`clear-carpeta-btn`);
+
+      if (kpiSavedCaption) {
+        kpiSavedCaption.textContent = savedCount + ` guardada` + (savedCount === 1 ? `` : `s`) + ` en Mi Carpeta`;
+      }
+      if (savedCountBtn) {
+        savedCountBtn.textContent = String(savedCount);
+      }
+      if (toggleSavedBtn) {
+        if (state.savedOnly) {
+          toggleSavedBtn.classList.remove(`btn-warm`);
+          toggleSavedBtn.classList.add(`btn-primary`);
+        } else {
+          toggleSavedBtn.classList.remove(`btn-primary`);
+          toggleSavedBtn.classList.add(`btn-warm`);
+        }
+      }
+      if (carpetaText) {
+        if (savedCount === 0) {
+          carpetaText.textContent = `Aún no ha guardado fichas. Pulse «Guardar en carpeta» en cualquier ficha o exporte la vista filtrada actual.`;
+        } else {
+          carpetaText.textContent = `Tiene ` + savedCount + ` ficha(s) seleccionada(s) para su lección. Puede filtrarlas arriba o descargarlas en un archivo de texto.`;
+        }
+      }
+      if (clearBtn) {
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `Vaciar carpeta`;
+      }
+    }
+
+    function renderFilteredViews() {
+      renderAxisChart();
+      renderResourcesGrid();
+      renderFichasGrid();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderFilterPills();
+      renderManguitoAndStrip();
+      renderFilteredViews();
+      updateSavedUi();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      await loadPersistedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
